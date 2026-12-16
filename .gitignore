@@ -4,6 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .pytest_cache/
+*.egg-info/
 models/
 data/raw/
 data/interim/
