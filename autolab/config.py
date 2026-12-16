@@ -18,6 +18,14 @@ import json
 import os
 from pathlib import Path
 
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    load_dotenv = None
+
+if load_dotenv is not None:
+    load_dotenv()
+
 
 def _project_root() -> Path:
     env = os.environ.get("AUTOLAB_ROOT")

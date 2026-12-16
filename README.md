@@ -33,22 +33,29 @@ average, worst detector above 90%). AutoLab therefore:
 4. reports **FPR@TPR per L1 group** so bias is measured, not assumed;
 5. **never issues automated penalties** - every verdict is advisory.
 
-## Quick start (Google Colab - recommended)
+## Quick start (local VS Code)
+
+```powershell
+cd D:\7TH SEM\FYP\AUTOLAB-Project\AutoLab
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+pip install -e .
+python scripts/check_env.py
+python -m pytest tests -q
+autolab-gui
+```
+
+The GUI is served locally at `http://127.0.0.1:7860`.
+
+## Quick start (Google Colab)
 
 1. Upload the `AutoLab` folder as `AutoLab.zip` to your Google Drive.
-2. Open `AutoLab_Colab.ipynb` in Colab (Runtime: GPU recommended, works on free T4).
-3. Follow the notebook cells: install, verify, launch the GUI. The GUI also
-   runs entirely on CPU, just slower.
-
-## Quick start (local)
-
-```bash
-cd AutoLab
-pip install -r requirements.txt
-python scripts/check_env.py          # environment sanity check
-python -m pytest tests -q            # 60 tests, no downloads needed
-python -m autolab.gui.app            # GUI at http://127.0.0.1:7860
-```
+2. Open `notebooks/AutoLab_Colab.ipynb` in Colab (Runtime: GPU recommended, works on free T4).
+3. Follow the notebook cells: install, verify, launch the GUI. Set
+   `AUTOLAB_SHARE=1` only if a public Gradio link is required.
 
 Minimal usage without the GUI:
 

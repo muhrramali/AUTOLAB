@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "AutoLab GUI",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "autolab.gui.app",
+            "justMyCode": false
+        },
+        {
+            "name": "Pytest: all tests",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": [
+                "tests",
+                "-q"
+            ],
+            "justMyCode": false
+        }
+    ]
+}

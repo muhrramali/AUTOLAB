@@ -12,6 +12,10 @@ Pillow>=10.0
 # ML stack for AI-text detection (DOC family / RQ4) and the optional VLM
 torch>=2.0
 transformers>=4.36
+python-dotenv>=1.0
+
+# CPU-only PyTorch installation:
+# pip install torch --index-url https://download.pytorch.org/whl/cpu
 
 # GUI
 gradio>=4.26

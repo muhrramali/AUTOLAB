@@ -19,6 +19,7 @@ The app reads/writes only inside the project folder (results/ and data/).
 from __future__ import annotations
 
 import json
+import os
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
@@ -726,10 +727,18 @@ def build_app() -> gr.Blocks:
     return demo
 
 
-if __name__ == "__main__":
+def main() -> None:
     app = build_app()
     try:
         app.queue()
     except Exception:
         pass
-    app.launch(share=True)
+    share = os.environ.get("AUTOLAB_SHARE", "0") == "1"
+    app.launch(
+        share=share,
+        server_name="127.0.0.1",
+    )
+
+
+if __name__ == "__main__":
+    main()
