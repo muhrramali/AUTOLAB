@@ -9,3 +9,5 @@ data/raw/
 data/interim/
 data/processed/
 results/*.zip
+!data/interim/.gitkeep
+!data/processed/.gitkeep
