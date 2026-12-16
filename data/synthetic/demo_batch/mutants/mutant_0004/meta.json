@@ -1,0 +1,7 @@
+{
+  "task_id": "rc_time_constant",
+  "mutation": "dropped_return",
+  "description": "A return statement is missing, so the function yields None.",
+  "reference": "def tau(resistance, capacitance):\n    \"\"\"RC time constant in seconds.\"\"\"\n    return resistance * capacitance\n\ndef charge_time(resistance, capacitance, tau_mult=5):\n    \"\"\"Time to (approximately) fully charge, ~5*tau.\"\"\"\n    return tau_mult * tau(resistance, capacitance)\n",
+  "verified_failing_test": true
+}

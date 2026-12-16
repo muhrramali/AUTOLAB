@@ -1,0 +1,7 @@
+{
+  "task_id": "celsius_fahrenheit",
+  "mutation": "wrong_constant",
+  "description": "A numeric literal is off by one from the specification.",
+  "reference": "def c_to_f(celsius):\n    \"\"\"Convert Celsius to Fahrenheit.\"\"\"\n    return celsius * 9.0 / 5.0 + 32.0\n",
+  "verified_failing_test": true
+}

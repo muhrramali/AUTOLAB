@@ -1,0 +1,1 @@
+"""AutoLab GUI package (Gradio)."""

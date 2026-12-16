@@ -1,0 +1,128 @@
+[
+  {
+    "family": "led",
+    "file": "circuit_0000.png",
+    "fault": "open_resistor",
+    "description": "[led] A resistor is broken: the path is interrupted and no current can flow through it.",
+    "fix": "Replace the open resistor (check continuity with a multimeter)."
+  },
+  {
+    "family": "led",
+    "file": "circuit_0001.png",
+    "fault": "wrong_resistor_value",
+    "description": "[led] The installed resistor value does not match the design specification, shifting operating point and voltages.",
+    "fix": "Replace with the specified resistance."
+  },
+  {
+    "family": "rectifier",
+    "file": "circuit_0002.png",
+    "fault": "open_ground",
+    "description": "[rectifier] The ground return connection is broken: no return path for current, nothing works.",
+    "fix": "Reconnect the ground node."
+  },
+  {
+    "family": "rc_filter",
+    "file": "circuit_0003.png",
+    "fault": "shorted_capacitor",
+    "description": "[rc_filter] The capacitor behaves like a wire: no filtering or charge storage, DC path where there should be none.",
+    "fix": "Replace the shorted capacitor."
+  },
+  {
+    "family": "led",
+    "file": "circuit_0004.png",
+    "fault": "reversed_led",
+    "description": "[led] The LED is installed backwards, so it cannot light.",
+    "fix": "Flip the LED (long leg to the resistor side)."
+  },
+  {
+    "family": "rc_filter",
+    "file": "circuit_0005.png",
+    "fault": "open_resistor",
+    "description": "[rc_filter] A resistor is broken: the path is interrupted and no current can flow through it.",
+    "fix": "Replace the open resistor (check continuity with a multimeter)."
+  },
+  {
+    "family": "topologies",
+    "file": "topo_0000.png",
+    "topology": "star",
+    "fault": "cut_link",
+    "fault_element": "edge 0-3",
+    "fix": "Re-crimp/replace the cable or re-enable the interface."
+  },
+  {
+    "family": "topologies",
+    "file": "topo_0001.png",
+    "topology": "star",
+    "fault": "isolated_subnet",
+    "fault_element": "edges [(0, 2), (0, 3)]",
+    "fix": "Restore the backbone uplink connecting the segment."
+  },
+  {
+    "family": "topologies",
+    "file": "topo_0002.png",
+    "topology": "tree",
+    "fault": "wrong_gateway",
+    "fault_element": "host 5",
+    "fix": "Correct the default-gateway setting."
+  },
+  {
+    "family": "topologies",
+    "file": "topo_0003.png",
+    "topology": "mesh",
+    "fault": "duplicate_address",
+    "fault_element": "nodes 3,1 share 192.168.1.50",
+    "fix": "Re-address one of the two hosts."
+  },
+  {
+    "family": "topologies",
+    "file": "topo_0004.png",
+    "topology": "star",
+    "fault": "duplicate_address",
+    "fault_element": "nodes 2,3 share 192.168.1.50",
+    "fix": "Re-address one of the two hosts."
+  },
+  {
+    "family": "topologies",
+    "file": "topo_0005.png",
+    "topology": "mesh",
+    "fault": "cut_link",
+    "fault_element": "edge 2-4",
+    "fix": "Re-crimp/replace the cable or re-enable the interface."
+  },
+  {
+    "family": "mutants",
+    "task": "celsius_fahrenheit",
+    "mutation": "wrong_constant",
+    "description": "A numeric literal is off by one from the specification."
+  },
+  {
+    "family": "mutants",
+    "task": "celsius_fahrenheit",
+    "mutation": "swapped_division",
+    "description": "Numerator and denominator are swapped in a division."
+  },
+  {
+    "family": "mutants",
+    "task": "celsius_fahrenheit",
+    "mutation": "dropped_return",
+    "description": "A return statement is missing, so the function yields None."
+  },
+  {
+    "family": "mutants",
+    "task": "rc_time_constant",
+    "mutation": "wrong_constant",
+    "description": "A numeric literal is off by one from the specification."
+  },
+  {
+    "family": "mutants",
+    "task": "rc_time_constant",
+    "mutation": "dropped_return",
+    "description": "A return statement is missing, so the function yields None."
+  },
+  {
+    "family": "mutants",
+    "task": "series_resistance",
+    "mutation": "dropped_return",
+    "description": "A return statement is missing, so the function yields None."
+  }
+]

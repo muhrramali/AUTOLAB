@@ -1,0 +1,23 @@
+# AutoLab dependencies - zero-budget, free-tier friendly.
+# On Google Colab, torch is preinstalled; everything else installs in ~1 min.
+
+# core science stack
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+networkx>=3.1
+schemdraw>=0.19          # circuit diagrams (CIRC family)
+Pillow>=10.0
+
+# ML stack for AI-text detection (DOC family / RQ4) and the optional VLM
+torch>=2.0
+transformers>=4.36
+
+# GUI
+gradio>=4.26
+
+# optional: public-dataset download helpers (uncomment if you use them)
+# datasets>=2.16
+
+# development only
+pytest>=7.0

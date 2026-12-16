@@ -1,0 +1,7 @@
+{
+  "task_id": "series_resistance",
+  "mutation": "dropped_return",
+  "description": "A return statement is missing, so the function yields None.",
+  "reference": "def series_total(resistors):\n    \"\"\"Total resistance of resistors in series.\"\"\"\n    total = 0\n    for r in resistors:\n        total = total + r\n    return total\n\ndef parallel_total(resistors):\n    \"\"\"Total resistance of resistors in parallel.\"\"\"\n    inv = 0\n    for r in resistors:\n        inv = inv + 1.0 / r\n    return 1.0 / inv if inv != 0 else float('inf')\n",
+  "verified_failing_test": true
+}

@@ -1,0 +1,7 @@
+{
+  "task_id": "celsius_fahrenheit",
+  "mutation": "swapped_division",
+  "description": "Numerator and denominator are swapped in a division.",
+  "reference": "def c_to_f(celsius):\n    \"\"\"Convert Celsius to Fahrenheit.\"\"\"\n    return celsius * 9.0 / 5.0 + 32.0\n",
+  "verified_failing_test": true
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "rc_filter_analysis_demo",
+  "family": "DATA",
+  "note": "Template for the DATA grader. 'key' must be a column in the student's result CSV. Numeric checks pass within 'tolerance'.",
+  "checks": [
+    {"name": "mean output voltage", "type": "numeric", "key": "mean_voltage", "expected": 5.6, "tolerance": 0.3},
+    {"name": "measured time constant", "type": "numeric", "key": "tau_measured", "expected": 0.47, "tolerance": 0.05},
+    {"name": "final voltage", "type": "numeric", "key": "final_voltage", "expected": 8.9, "tolerance": 0.2},
+    {"name": "dominant error source", "type": "categorical", "key": "dominant_error_source", "expected": "capacitor tolerance"}
+  ]
+}

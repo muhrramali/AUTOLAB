@@ -1,0 +1,8 @@
+Experiment: RC low-pass filter step response
+Aim: The aim of this experiment is to measure the step response of an RC low-pass filter and compare the measured time constant with the theoretical value.
+Apparatus: The apparatus used included a signal generator, a 4.7 kOhm resistor, a 100 uF electrolytic capacitor, a digital oscilloscope and breadboard wires.
+Procedure: The circuit was assembled as a series RC network with the output taken across the capacitor. A 9 V square wave was applied and the rise of the output voltage was observed on the oscilloscope. Readings of voltage against time were recorded every 0.5 s.
+Results: The output reached approximately 63 percent of the final value after 0.47 s. The measured final voltage was 8.9 V. Table 1 summarises the recorded values and Figure 1 shows the plotted curve. The theoretical time constant is R times C equal to 0.47 s.
+Analysis: The measured and theoretical values agree within 2 percent, therefore the small difference is likely due to capacitor tolerance, because electrolytic capacitors commonly have a tolerance of 20 percent.
+Conclusion: In summary the RC circuit behaved as expected and the time constant matched the calculated value within component tolerance.
+References: [1] Boylestad, R. Introductory Circuit Analysis.
