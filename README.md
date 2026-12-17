@@ -36,7 +36,7 @@ average, worst detector above 90%). AutoLab therefore:
 ## Quick start (local VS Code)
 
 ```powershell
-cd D:\7TH SEM\FYP\AUTOLAB-Project\AutoLab
+cd D:\7TH SEM\FYP\AUTOLAB
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
