@@ -1,0 +1,95 @@
+% =====================================================================
+%  AutoLab -- Thesis Abstract (LaTeX source)
+%  ------------------------------------------------------------------
+%  HOW TO USE
+%    1) STANDALONE: compile this file on its own (Overleaf, Tectonic,
+%       or pdfLaTeX) to get a one-page abstract PDF.
+%    2) INSIDE YOUR THESIS TEMPLATE: copy only the block marked
+%       "PASTE BLOCK" below (the \begin{abstract} ... \end{abstract}
+%       part) into your template. If your template already provides
+%       its own abstract environment, copy just the four paragraphs.
+%
+%  Typographic note: "B.Sc.\ " uses a control space (\ ) so that LaTeX
+%  does not treat the period after "B.Sc." as the end of a sentence.
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+% ---- Standard packages (available on Overleaf / Tectonic) ----------
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}  % prevents overfull lines in the
+                                    % narrow abstract block
+
+% hyperref must be the LAST content package loaded
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=darkgray,
+            urlcolor=blue,bookmarks=true,unicode=true]{hyperref}
+\hypersetup{
+  pdftitle={AutoLab Thesis Abstract},
+  pdfauthor={Your Name},   % <-- replace with your name
+  pdfsubject={Multimodal laboratory assessment and academic-integrity
+              screening with vision-language models},
+  pdfkeywords={laboratory assessment, vision-language models,
+               retrieval-augmented generation, automated grading,
+               academic integrity}
+}
+
+\onehalfspacing   % comment this line out for single spacing
+
+\begin{document}
+
+% =====================================================================
+%  >>> PASTE BLOCK -- copy from here into your thesis template <<<
+% =====================================================================
+\begin{abstract}
+\noindent Laboratory work is central to engineering education, yet its
+assessment remains slow, subjective, and difficult to scale because
+student submissions are inherently multimodal: circuit schematics,
+network topologies, simulator screenshots, waveforms, compiler logs, and
+written reports. An instructor must open every submission, locate faults
+that are often visual, judge the work against a rubric, and write
+individual feedback, while general-purpose AI assistants provide fluent
+text with limited domain grounding and can hallucinate.
+
+Generative AI simultaneously threatens the validity of laboratory
+assessment. Students can obtain complete reports, code, and explanations
+from AI tools, while text-only AI detectors are unreliable, can be
+evaded by paraphrasing, and are biased against non-native English
+writers; they also provide no supporting evidence for their verdicts.
+
+This thesis presents AutoLab, a modular vision-language agent that
+combines a Vision-Language Model (VLM), Retrieval-Augmented Generation
+(RAG) over trusted course material, a rubric-driven assessment engine,
+and an academic-integrity module. AutoLab diagnoses errors, explains
+their root causes, proposes grades with evidence-linked staged feedback
+(hint, explanation, corrected solution), and estimates whether report
+text, code, and figures may be AI-generated or copied, attributing
+matches to likely sources as flags for human review rather than
+accusations.
+
+An annotated benchmark of laboratory submissions with diagnoses,
+explanations, rubrics, and provenance labels will be constructed from
+anonymized past student work and controlled fault injection. The system
+is specified against the complete laboratory curriculum of the
+B.Sc.\ Computer Systems Engineering programme, whose twenty laboratory
+courses generate six artifact families, and empirical validation
+concentrates on six pilot laboratories chosen so that every artifact
+family and verification tier is exercised. AutoLab will be evaluated
+against general-purpose VLM, LLM, and AI-text-detector baselines on
+diagnosis accuracy, grading agreement, faithfulness, detection and
+attribution performance, and response time, with human oversight
+retained throughout.
+\end{abstract}
+% =====================================================================
+%  >>> END OF PASTE BLOCK <<<
+% =====================================================================
+
+% ---- Optional keywords line (uncomment if your template needs one) -
+% \medskip
+% \noindent\textbf{Keywords:} laboratory assessment, multimodal
+% artifacts, vision-language models, retrieval-augmented generation,
+% automated grading, academic integrity, AI-generated content detection
+
+\end{document}

@@ -1,0 +1,1109 @@
+% ============================================================
+% AUTOLAB THESIS: Chapter 1 and Chapter 2 (LaTeX version)
+% Converted 1:1 from AutoLab_Thesis_Chapter1_Chapter2.docx
+% Compile: pdflatex / xelatex / tectonic (two passes for TOC and
+% cross-references). Keep this file next to the figures/ folder.
+% ============================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{cite}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue,
+urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={AUTOLAB: A Vision-Language Agent for Automated Laboratory
+  Assessment, Debugging, and AI-Generated Content Detection},
+  pdfauthor={Muhrram Ali and Jamal Ahmad}
+}
+
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\bibname}{References}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{1.5em}
+\onehalfspacing
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% ------------------------------------------------------------
+% Title page
+% ------------------------------------------------------------
+\begin{titlepage}
+  \begin{center}
+    \vspace*{1.2cm}
+    {\LARGE\bfseries AUTOLAB\par}
+    \vspace{0.45cm}
+    {\large\bfseries (A VISION-LANGUAGE AGENT FOR AUTOMATED LABORATORY
+    ASSESSMENT, DEBUGGING, AND AI-GENERATED CONTENT DETECTION)\par}
+    \vspace{1.6cm}
+    {\large by\par}
+    \vspace{0.6cm}
+    {\large\bfseries Muhrram Ali\par}
+    \vspace{0.2cm}
+    {\large\bfseries Jamal Ahmad\par}
+    \vspace{1.6cm}
+    {\large A Thesis\par}
+    \vspace{0.3cm}
+    {\large Submitted to the University of Engineering and Technology,
+    Peshawar\\ as a requirement for the degree of\par}
+    \vspace{0.3cm}
+    {\large\bfseries BACHELOR OF SCIENCE IN COMPUTER SYSTEM ENGINEERING\par}
+    \vfill
+    {\large\bfseries DEPARTMENT OF COMPUTER SYSTEMS ENGINEERING\par}
+    \vspace{0.2cm}
+    {\large\bfseries UNIVERSITY OF ENGINEERING AND TECHNOLOGY,\\
+    PESHAWAR, PAKISTAN\par}
+    \vspace{0.5cm}
+    {\large\bfseries 2026-27\par}
+  \end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+% ------------------------------------------------------------
+% Dedication
+% ------------------------------------------------------------
+\chapter*{DEDICATION}
+\begin{center}
+Dedicated to our parents, teachers, and mentors for their continuous
+support, guidance, and encouragement throughout our academic journey.
+\end{center}
+
+% ------------------------------------------------------------
+% Acknowledgements
+% ------------------------------------------------------------
+\chapter*{ACKNOWLEDGEMENTS}
+We would like to express our sincere gratitude to our project supervisor,
+Eng. Sumayyea Salahuddin, for her valuable guidance, encouragement, and
+continuous support throughout this research work. Her insight into
+vision-language systems, retrieval-augmented generation, and responsible
+academic-integrity design shaped the direction of this project at every
+stage.
+
+We are also thankful to the faculty members of the Department of Computer
+Systems Engineering, University of Engineering and Technology, Peshawar,
+for providing the necessary resources and a conducive research
+environment, and to the laboratory instructors whose experience informed
+the error taxonomies and grading rubrics used in this study.
+
+Finally, we would like to thank our families and friends for their
+unconditional support and motivation during the completion of this
+thesis.
+
+% ------------------------------------------------------------
+% Abstract
+% ------------------------------------------------------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Laboratory work is central to engineering education, yet its assessment
+remains slow, subjective, and difficult to scale because student
+submissions are inherently multimodal: circuit schematics, network
+topologies, simulator screenshots, waveforms, compiler logs, and written
+reports. An instructor must open every submission, locate faults that are
+often visual, judge the work against a rubric, and write individual
+feedback, while general-purpose AI assistants provide fluent text with
+limited domain grounding and can hallucinate.
+
+Generative AI simultaneously threatens the validity of laboratory
+assessment. Students can obtain complete reports, code, and explanations
+from AI tools, while text-only AI detectors are unreliable, can be evaded
+by paraphrasing, and are biased against non-native English writers; they
+also provide no supporting evidence for their verdicts.
+
+This thesis presents AutoLab, a modular vision-language agent that
+combines a Vision-Language Model (VLM), Retrieval-Augmented Generation
+(RAG) over trusted course material, a rubric-driven assessment engine,
+and an academic-integrity module. AutoLab diagnoses errors, explains their
+root causes, proposes grades with evidence-linked staged feedback (hint,
+explanation, corrected solution), and estimates whether report text, code,
+and figures may be AI-generated or copied, attributing matches to likely
+sources as flags for human review rather than accusations.
+
+An annotated benchmark of laboratory submissions with diagnoses,
+explanations, rubrics, and provenance labels will be constructed from
+anonymized past student work and controlled fault injection. The system is
+specified against the complete laboratory curriculum of the B.Sc.
+Computer Systems Engineering programme, whose twenty laboratory courses
+generate six artifact families, and empirical validation concentrates on
+six pilot laboratories chosen so that every artifact family and
+verification tier is exercised. AutoLab will be evaluated against
+general-purpose VLM, LLM, and AI-text-detector baselines on diagnosis
+accuracy, grading agreement, faithfulness, detection and attribution
+performance, and response time, with human oversight retained throughout.
+
+\medskip
+\noindent\textbf{Keywords:} Vision-Language Models; Retrieval-Augmented
+Generation; Automated Assessment; AI-Generated Content Detection; Source
+Attribution; Academic Integrity
+
+% ------------------------------------------------------------
+% Contents, list of figures, list of tables
+% ------------------------------------------------------------
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\cleardoublepage
+\listoftables
+
+% ------------------------------------------------------------
+% List of abbreviations
+% ------------------------------------------------------------
+\cleardoublepage
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begingroup
+\singlespacing
+\noindent
+\begin{longtable}{p{4.0cm} p{11.0cm}}
+\toprule
+\textbf{Abbreviation} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Abbreviation} & \textbf{Definition} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+AI & Artificial Intelligence \\
+AST & Abstract Syntax Tree \\
+AUC & Area Under the Curve \\
+CLI & Command-Line Interface \\
+CNN & Convolutional Neural Network \\
+DPR & Dense Passage Retrieval \\
+FPR & False-Positive Rate \\
+IDE & Integrated Development Environment \\
+LLM & Large Language Model \\
+LoRA & Low-Rank Adaptation \\
+MRAG & Multimodal Retrieval-Augmented Generation \\
+NLP & Natural Language Processing \\
+OCR & Optical Character Recognition \\
+PEFT & Parameter-Efficient Fine-Tuning \\
+RAG & Retrieval-Augmented Generation \\
+ROC & Receiver Operating Characteristic \\
+UET & University of Engineering and Technology \\
+VLM & Vision-Language Model \\
+\end{longtable}
+\endgroup
+
+% ------------------------------------------------------------
+% Chapter 1: INTRODUCTION
+% ------------------------------------------------------------
+\cleardoublepage
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\chapter{INTRODUCTION}
+\label{chap:introduction}
+
+\section{Chapter Overview}
+This chapter presents the background and motivation behind the
+development of a multimodal AI-based laboratory teaching assistant named
+AutoLab. It discusses the problem addressed by the study, states the
+research questions, defines the research objectives, outlines the scope
+of the work, and highlights its significance for engineering education.
+The chapter concludes by presenting the organization of the thesis.
+
+\section{Background}
+Laboratory work is where engineering students turn theory into practice:
+configuring networks in Cisco Packet Tracer, building and simulating
+circuits in Proteus and Logisim, programming microcontrollers, and
+debugging systems. Assessing this work is demanding. An instructor must
+open each submission, locate faults that are often visual (a mis-wired
+component, a missing static route, an incorrect timing relationship),
+judge the work against a rubric, and write individual feedback. In large
+classes and online settings this process is slow, varies between
+evaluators, and often ends in a mark with a brief comment, which limits
+its educational value.
+
+That breadth of evidence spans the whole degree rather than a few
+courses. A review of the authors' academic transcript shows that the
+laboratory strand of the B.Sc. Computer Systems Engineering programme
+comprises twenty laboratory courses, from Computer Fundamentals and
+Computer Programming in the first year, through Circuits and Systems,
+Digital Logic Design, Signals and Systems, Electronics Circuits,
+Operating Systems, Computer Organization and Architecture, Digital Signal
+Processing, Systems Programming, Microprocessor-Based System Design,
+Database Management Systems, Digital System Design, and Data
+Communication and Networks, to the workshop, applied physics, and
+engineering drawing laboratories. Each produces a distinct mixture of
+submitted artifacts: source files with compiler logs and test output,
+Packet Tracer topologies and device configurations, Logisim and Proteus
+schematics with truth tables and timing diagrams, oscilloscope captures,
+MATLAB plots, SQL scripts and ER diagrams, scanned drawings and CAD
+exports, photographs of breadboards and trainer kits, and a written
+report for every experiment. An assistant that reads only text or code
+would therefore see a fraction of the evidence that laboratory work
+generates, which is why AutoLab is designed against the full artifact
+taxonomy of the curriculum rather than a convenient subset of it.
+
+Large Language Model (LLM) assistants such as ChatGPT, Claude, Gemini,
+and GitHub Copilot have shown that AI can support learning and
+programming at scale, offering instant explanations, code assistance, and
+tutoring \cite{ref1}. However, they remain general conversational
+systems. Engineering laboratory submissions are multimodal and domain
+specific: one submission may combine a Packet Tracer topology, a Proteus
+schematic, an oscilloscope capture, an IDE screenshot with compiler
+errors, and a written report. Interpreting them requires reading technical
+diagrams, relating them to the task specification, and applying
+course-specific conventions. Without grounding, general assistants tend
+to return generic advice and may hallucinate, producing confident
+statements unsupported by the input or the course material \cite{ref2},
+and expert-level multimodal reasoning benchmarks such as MMMU show that
+such reasoning remains challenging even for frontier models \cite{ref3}.
+
+Recent progress in Vision-Language Models (VLMs) offers a way to close
+this gap. CLIP demonstrated that visual and textual representations can
+be aligned through natural language supervision \cite{ref4}, and visual
+instruction tuning produced open models such as LLaVA that follow
+multimodal instructions \cite{ref5}. The Qwen-VL family added strong
+optical character recognition (OCR), grounding, and document
+understanding \cite{ref6}, and the recent Qwen3-VL generation, available
+in dense sizes from 2B to 32B parameters under an open license, further
+strengthens text reading, diagram interpretation, and agentic
+decision-making over long interleaved image and text contexts
+\cite{ref7}. In parallel, Retrieval-Augmented Generation (RAG)
+conditions generation on passages retrieved from trusted documents,
+enabling source-linked and verifiable answers \cite{ref8} and reducing
+unsupported statements when combined with effective dense retrieval
+\cite{ref9}. Combining VLMs and RAG inside a structured assessment
+pipeline, however, remains under-explored for engineering laboratory
+work.
+
+Generative AI creates a second problem for laboratory courses. Students
+can now obtain complete lab reports, code, and explanations from AI
+tools, and instructors have few dependable ways to distinguish
+independent work from generated or copied work. Text-only AI detectors
+are not reliable enough to serve as proof: they can be evaded by
+paraphrasing \cite{ref10} and are biased against non-native English
+writers \cite{ref11}, a serious concern in multilingual classrooms.
+Laboratory submissions, however, carry additional evidence that text
+detectors ignore, such as screenshots, simulator outputs, code structure,
+and results that should match the student's own setup. Combining this
+multimodal evidence can give instructors a transparent, source-linked
+integrity report instead of a single opaque score.
+
+This research therefore proposes AutoLab, a modular vision-language agent
+that analyzes, diagnoses, assesses, and explains engineering laboratory
+submissions, and flags possible AI-generated or copied content together
+with its likely sources. By integrating VLMs, RAG, domain-specific
+reasoning, rubric-based assessment, and multimodal integrity analysis,
+AutoLab aims to deliver explainable, evidence-based feedback that
+supports both students and instructors while keeping human authority
+over all final decisions.
+
+\section{Problem Statement}
+Engineering instructors spend considerable time reviewing laboratory
+submissions, finding configuration errors, debugging student work,
+assigning grades, and writing personalized feedback. Existing AI tutoring
+tools mainly answer text questions; they cannot jointly interpret
+multimodal engineering artifacts together with course-specific knowledge,
+often hallucinate \cite{ref2}, and rarely expose their reasoning in a
+form that students or instructors can verify.
+
+In addition, the growing use of generative AI and copying between
+students undermines the validity of laboratory assessment. A practical
+system must therefore estimate the likelihood that the text, code, or
+visual artifacts of a submission are AI-generated or copied, and attribute
+them to likely sources, including peer submissions, public web or
+repository content, course materials, or AI assistants, while keeping
+human oversight because such estimates are probabilistic.
+
+Formally, given a laboratory task specification \(T\), a grading rubric
+\(R\), a trusted knowledge corpus \(K\), a reference corpus \(C\) of
+previous submissions and public sources, and a student submission \(S\)
+composed of one or more multimodal artifacts, the goal is to produce (i)
+a set of diagnoses \(D\) identifying errors and their root causes, (ii)
+a rubric-aligned score, (iii) an explanation grounded in evidence from
+both \(S\) and \(K\), and (iv) an integrity assessment that gives, for
+each component of \(S\), the likelihood of AI generation or copying and
+the candidate sources in \(C\) with supporting evidence.
+
+The research is guided by four questions:
+
+\begin{itemize}
+  \setlength{\itemsep}{2pt}
+\item[\textbf{RQ1.}] How accurately can a vision-language model
+interpret engineering laboratory artifacts and diagnose errors in them?
+\item[\textbf{RQ2.}] Does retrieval over course materials reduce
+hallucination and improve diagnosis correctness compared with VLM-only
+approaches?
+\item[\textbf{RQ3.}] How closely do rubric-based automated scores agree
+with those of human instructors?
+\item[\textbf{RQ4.}] How reliably can multimodal evidence (text, code,
+and visual artifacts) detect AI-generated or copied laboratory work and
+attribute it to likely sources, compared with text-only AI detectors?
+\end{itemize}
+
+\section{Research Objectives}
+The primary objective of this research is to design, implement, and
+evaluate a modular AI framework that assists the assessment of
+engineering laboratory work. The specific objectives are to:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}
+\item Develop a multimodal vision-language framework capable of
+interpreting the full spectrum of engineering laboratory artifacts,
+spanning all six artifact families of the curriculum.
+\item Integrate Retrieval-Augmented Generation using course notes,
+laboratory manuals, technical documentation, and reference textbooks.
+\item Automatically identify and diagnose errors in laboratory
+submissions.
+\item Generate explainable feedback and recommended corrections.
+\item Support automated grading using instructor-defined rubrics, with
+confidence estimates.
+\item Detect likely AI-generated or copied content in report text, code,
+and visual artifacts, and attribute it to candidate sources with
+supporting evidence.
+\item Present integrity findings as explainable, probability-based flags
+that support, rather than replace, instructor judgement.
+\item Evaluate system performance against existing LLMs, AI-text
+detectors, and baseline approaches.
+\end{enumerate}
+
+\section{Research Scope}
+AutoLab is specified against the complete laboratory curriculum rather
+than a subset of it. The twenty laboratory courses of the B.Sc. Computer
+Systems Engineering plan generate artifacts in six families: source code
+and build artifacts, schematics and simulations, waveforms and
+measurements, geometric drawings, quantitative records, and
+photographic evidence. A three-tier verifiability architecture routes
+each family to the check that suits it: executable artifacts such as
+programs, SQL scripts, and Verilog testbenches are run in a sandboxed
+toolchain, machine-readable formats such as Logisim circuits and packet
+captures are parsed and validated structurally, and visual artifacts
+such as schematics, screenshots, photographs, and scanned drawings are
+interpreted by the vision-language pathway with optical character
+recognition. Because covering twenty laboratories in one year would
+produce shallow evidence everywhere, validation is phased: the FYP year
+concentrates on six pilot laboratories, namely Data Communication and
+Networks, Digital Logic Design, Data Structures and Algorithms, Database
+Management Systems, Digital System Design, and Circuits and Systems-I,
+selected so that every artifact family and every verification tier is
+exercised, while the remaining laboratories are deferred to a
+generalization phase that reuses family-level components rather than
+course-specific code.
+
+Public datasets for engineering laboratory assessment are scarce, so an
+annotated benchmark of approximately 300 to 500 verified samples will be
+constructed from anonymized past student work, collected with
+permission, and supplemented by instructor-seeded faults so that rare
+errors are represented. Each sample carries the input artifacts, the task
+specification, the expected diagnosis, a reference explanation, the
+rubric criteria with reference grades, and a provenance label (original,
+AI-assisted, AI-generated, or copied) created in a controlled and
+ethically approved manner.
+
+Only open-weight VLMs, such as the Qwen-VL family, serve as the core
+vision components so that the pipeline remains reproducible and
+inexpensive to run; commercial multimodal assistants are used only as
+baselines. The system is intended as a decision-support tool: final
+grades remain the instructor's decision, low-confidence cases are
+escalated to human review, and integrity findings are reported as
+probabilistic flags with evidence rather than accusations.
+Explainability covers evidence-linked diagnoses and staged feedback
+(hint, explanation, corrected solution) rather than low-level model
+internals.
+
+\section{Significance of the Study}
+This study contributes an integrated framework that joins four
+capabilities which existing systems provide only in isolation:
+multimodal interpretation of engineering artifacts, course-grounded
+retrieval, rubric-based assessment, and evidence-based integrity
+analysis. For students, AutoLab promises faster, personalized, staged
+feedback that guides them toward fixes before revealing solutions. For
+instructors, it promises reduced grading workload, consistent
+rubric-aligned marks with confidence estimates, and transparent
+integrity reports that attribute suspicious content to likely sources.
+For the research community, the study will contribute a manually
+verified benchmark of annotated laboratory submissions with provenance
+labels, a family-level artifact taxonomy spanning a complete laboratory
+curriculum, a reproducible comparison of VLM-only, text-only, and
+RAG-augmented pipelines, and an open-source implementation designed to
+extend to other engineering disciplines. In settings with large classes
+and limited teaching staff, which are common in Pakistani public-sector
+engineering universities, such a system directly addresses quality and
+scalability constraints in laboratory education.
+
+\section{Thesis Organization}
+This thesis is organized into five chapters. Chapter 1 introduces the
+research background, problem statement, objectives, scope, and
+significance. Chapter 2 reviews related literature on AI in engineering
+education, vision-language models, retrieval-augmented generation,
+automated assessment and feedback, AI-generated content detection, and
+source attribution, and identifies the research gaps that motivate this
+work. Chapter 3 will describe the proposed system architecture, the
+benchmark dataset development, and the evaluation methodology. Chapter 4
+will present experimental results, comparisons with baselines, ablation
+studies, and human evaluation. Chapter 5 will conclude the study and
+outline future research directions.
+
+% ------------------------------------------------------------
+% Chapter 2: LITERATURE REVIEW
+% ------------------------------------------------------------
+\cleardoublepage
+\chapter{LITERATURE REVIEW}
+\label{chap:literature-review}
+
+\section{Chapter Overview}
+This chapter presents a comprehensive review of the literature that
+underpins the proposed AutoLab system. It first examines artificial
+intelligence in engineering education and the cost of manual laboratory
+assessment \cite{ref1}. It then surveys vision-language models and their
+suitability for technical diagram understanding \cite{ref5,ref7},
+retrieval-augmented generation for grounded and verifiable answers
+\cite{ref8,ref12}, automated rubric-based assessment and feedback
+generation \cite{ref13,ref14}, AI-generated text detection and
+its evasion \cite{ref15,ref10}, code similarity and AI-generated
+code detection \cite{ref16,ref17}, and AI-generated image
+detection with multimodal integrity analysis \cite{ref18,ref19}.
+The chapter concludes by consolidating the research gaps that motivate
+the proposed system.
+
+\section{Artificial Intelligence in Engineering Education and Laboratory
+Assessment}
+Laboratory assessment is among the most labour-intensive activities in
+engineering education. An instructor grading a batch of submissions must
+repeatedly interpret circuit diagrams, network topologies, oscilloscope
+traces, and compiler logs, cross-reference each against the laboratory
+manual, and write individualized feedback. The effort grows linearly with
+class size, is subject to inter-evaluator variation, and often delays
+feedback past the point at which students can still learn from it.
+Kasneci et al. discuss both the opportunities and the risks of large
+language models for education, noting that they can support personalized
+tutoring and feedback while raising concerns about reliability,
+over-reliance, and academic integrity \cite{ref1}.
+
+A growing body of work studies how generative AI can be embedded
+responsibly in programming and laboratory courses. The AI-Lab framework
+of Dickey et al. structures how students interact with generative AI in
+core programming courses, using the technology as a guided assistant
+rather than a shortcut, and reports that structured engagement preserves
+fundamental skill development \cite{ref20}. On the assessment side, Chu
+et al. survey LLM-based automated grading with human-in-the-loop designs
+and find that LLM graders improve on traditional automated short-answer
+grading while still requiring instructor oversight for edge cases and
+rubric calibration \cite{ref14}. The RATAS framework of Safilian et al.,
+discussed further in Section 2.5, shows that rubric-based, structured,
+and explainable grading output can be produced at scale for real-world
+textual examinations \cite{ref13}.
+
+What this literature does not yet provide is a system that operates on
+the multimodal artifacts that engineering laboratories actually produce
+rather than on text or code alone. The laboratory strand of the authors'
+own programme illustrates the breadth of that evidence: across the
+twenty laboratory courses of the B.Sc. Computer Systems Engineering plan,
+students submit program code with compiler logs and test output, Packet
+Tracer topologies and device configurations, Logisim and Proteus
+schematics with truth tables and timing diagrams, oscilloscope captures
+and MATLAB plots, SQL scripts and ER diagrams, scanned hand drawings and
+CAD exports, breadboard photographs, and a written report for every
+experiment. AutoLab is therefore specified against a six-family artifact
+taxonomy, summarized in Table~\ref{tab:families}, rather than against a
+convenient subset of artifact types, and an artifact router sends each
+family to the verification tier best suited to it: executable artifacts to
+a sandboxed toolchain, machine-readable formats to structural parsers,
+and visual artifacts to the vision-language pathway. Figure~\ref{fig:families}
+illustrates the six families together with the written report that
+accompanies every submission. A laboratory teaching assistant must
+therefore be multimodal by construction, and the vision-language models
+reviewed next provide the perceptual foundation for such a system.
+
+\begingroup
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{3.9cm}}
+\caption{Laboratory artifact families and verification tiers.}
+\label{tab:families}\\
+\toprule
+\textbf{Artifact family} & \textbf{Representative artifacts} &
+\textbf{Tier} & \textbf{Representative laboratories} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\tablename~\thetable\ (continued)}\\
+\toprule
+\textbf{Artifact family} & \textbf{Representative artifacts} &
+\textbf{Tier} & \textbf{Representative laboratories} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+F1 Source code and build artifacts & Program and assembly sources, SQL
+scripts, Verilog and VHDL testbenches, Makefiles, compiler and linker
+logs, test output & Execute & Computer Programming; Object-Oriented
+Programming; Data Structures and Algorithms; Operating Systems; Systems
+Programming; Computer Organization; Microprocessor-Based System Design;
+Database Management Systems; Digital System Design \\
+F2 Schematics and simulations & Logisim circuits, Multisim and Proteus
+schematics, Packet Tracer topologies and activity captures, synthesis
+reports & Parse and vision & Circuits and Systems-I and II; Digital Logic
+Design; Microprocessor-Based System Design; Data Communication and
+Networks; Digital System Design \\
+F3 Waveforms and measurements & Oscilloscope captures, timing diagrams,
+ModelSim waveforms, MATLAB spectra and Bode plots & Vision and numeric &
+Circuits and Systems-II; Digital Logic Design; Signals and Systems;
+Digital Signal Processing; Digital System Design \\
+F4 Geometric and design artifacts & Scanned hand drawings, AutoCAD
+exports, UML, ER and flowchart diagrams & Vision & Engineering Drawing
+and CAD; Computer Programming; Object-Oriented Programming; Database
+Management Systems \\
+F5 Quantitative records & Truth tables, K-maps, reading and benchmark
+tables, subnetting tables, error analyses & Parse and rubric & Applied
+Physics; Digital Logic Design; Data Structures and Algorithms; Signals
+and Systems; Digital Signal Processing; Data Communication and Networks \\
+F6 Photographic evidence & Breadboard and trainer-kit photographs,
+solder joints, cable crimps, board outputs, assembly photographs &
+Vision and perceptual hash & Computer Fundamentals; Circuits and
+Systems-I; Engineering Workshop; Microprocessor-Based System Design;
+Data Communication and Networks \\
+Report text and figures & Written laboratory reports with embedded
+figures and tables that link claims to the artifacts & Text and vision &
+Every laboratory course \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth, max height=0.38\textheight]
+  {figures/figure_2_1.png}
+  \caption[Laboratory artifact families]{The six artifact families
+  generated by the laboratory courses of the B.Sc. Computer Systems
+  Engineering curriculum, together with the written report common to
+  every laboratory submission.}
+  \label{fig:families}
+\end{figure}
+
+\section{Vision-Language Models for Technical Diagram Understanding}
+Vision-language models extend language models with visual input, enabling
+them to answer questions about images, read dense text, and follow
+interleaved image-text instructions. CLIP established the paradigm of
+learning transferable visual representations from natural language
+supervision by contrastively aligning image and text encoders on
+web-scale data \cite{ref4}. LLaVA showed that such aligned encoders can
+drive visual instruction tuning, producing open models that follow
+multimodal instructions with only lightweight training \cite{ref5}. The
+Qwen-VL series introduced a vision-language architecture emphasizing
+OCR, object grounding, localization, and text reading \cite{ref6}, and
+the recent Qwen3-VL technical report describes the current generation:
+dense models from 2B to 32B parameters with a native long multimodal
+context window, interleaved multimodal positional encoding, markedly
+stronger text reading and diagram interpretation, and agentic
+decision-making, all released under an open license \cite{ref7}. The
+underlying Qwen3 language models combine a thinking mode for complex
+reasoning with a non-thinking mode for fast responses, a property that
+suits an assistant that must both analyze deeply and respond quickly
+\cite{ref21}.
+
+Benchmarks, however, show that expert-level multimodal reasoning is far
+from solved. MMMU, a benchmark of college-level multimodal questions
+spanning many disciplines, demonstrates that expert-level multimodal
+understanding and reasoning remains challenging for current models, with
+the weakest performance on tasks that demand precise reading of diagrams,
+charts, and domain notation \cite{ref3}. Engineering laboratory
+artifacts are exactly this kind of input: dense, symbol-heavy, and
+governed by domain conventions such as subnet masks, timing constraints,
+and pin numbering. This observation motivates two design decisions in
+AutoLab. First, structured extraction converts what the VLM sees into an
+explicit representation of components, connections, values, and error
+messages, instead of free-form description. Second, parameter-efficient
+fine-tuning adapts an open-weight VLM to laboratory artifacts where
+generic pre-training is insufficient.
+
+Practical deployment considerations also favour open-weight VLMs for this
+project. The Qwen3-VL family is released in multiple sizes under an open
+license, allowing the pipeline to run on a single consumer or cloud GPU
+at low cost, which is a decisive constraint for a university project in
+Pakistan. OCR engines complement the VLM for exact text extraction from
+screenshots and logs, and the structured representation they jointly
+produce feeds the retrieval and reasoning modules described next.
+
+\section{Retrieval-Augmented Generation for Grounded Assessment}
+Retrieval-augmented generation conditions a generative model on passages
+retrieved from an external corpus at query time. Lewis et al. introduced
+the RAG formulation for knowledge-intensive NLP tasks, showing that a
+retriever over a non-parametric memory plus a generator reduces
+fabrication of parametric knowledge and yields more specific, verifiable
+answers than a parametric-only model \cite{ref8}. Effective retrieval is
+central to the paradigm: Karpukhin et al. demonstrated that dense passage
+retrieval with dual encoders substantially outperforms sparse keyword
+lookup for open-domain question answering, establishing the
+dense-retrieval backbone on which most modern RAG systems build
+\cite{ref9}.
+
+The paradigm has recently been extended to multimodal corpora. Mei et
+al. survey multimodal RAG and report that systems retrieving and
+generating over mixed text, image, and document modalities outperform
+text-only RAG precisely in scenarios that require both visual and
+textual understanding, while identifying open challenges in evaluation,
+modality alignment, and robustness \cite{ref12}. Abootorabi et al.
+provide a comprehensive survey covering datasets, retrieval strategies,
+fusion mechanisms, and applications of multimodal RAG \cite{ref22}. For
+AutoLab, the knowledge corpus is course-specific: laboratory manuals,
+lecture notes, datasheets, Cisco documentation, and standards, which are
+chunked, embedded, and indexed for hybrid dense-plus-keyword retrieval,
+since students and documents often reference component names, register
+values, and configuration keywords verbatim.
+
+RAG is directly relevant to the hallucination problem surveyed by Ji et
+al., who distinguish intrinsic hallucinations, which contradict the
+source, from extrinsic ones, which add unsupported content, and identify
+grounding as a principal mitigation \cite{ref2}. For an assessment
+system, grounding has a second, pedagogical value: every diagnosis can
+cite the retrieved passage or the visual evidence on which it is based,
+turning feedback into verifiable statements rather than confident prose.
+Evaluation of grounded generation itself is supported by frameworks such
+as RAGAs, which quantifies the faithfulness and answer relevance of
+retrieval-augmented outputs \cite{ref23}, and which will be used in the
+evaluation plan of this study. A complementary direction makes retrieval
+itself agentic: Ferraz et al. integrate the retrieval of past experience
+into agent fine-tuning and show that agents which learn from their own
+trajectories generalize better to unseen tasks without test-time
+parameter updates \cite{ref34}.
+
+\section{Automated Rubric-Based Assessment and Feedback Generation}
+Automated assessment research has moved from rule-based and feature-based
+short-answer grading toward LLM-based rubric grading. RATAS is a
+generative-AI framework that accepts an instructor rubric and student
+work and returns structured, explainable, subject-agnostic assessment
+with rubric-level justifications, designed for rubric-based marking of
+real-world textual examinations \cite{ref13}. Chu et al. survey LLM-based
+automated grading with human-in-the-loop control and conclude that LLM
+graders improve over traditional automated short-answer grading and can
+go beyond string matching to predefined answers, but work best when
+instructors calibrate rubrics and review edge cases \cite{ref14}. The
+AUSS multi-agent framework of Arya Mary et al. integrates student-level
+personalization, educator-level automation, and institutional-level
+analytics, and reports improvements in grading efficiency alongside
+recommendation accuracy, illustrating the broader agentic direction of
+AI in education \cite{ref19}.
+
+Two lessons from this literature shape the assessment design of AutoLab.
+First, grading must be rubric-driven rather than holistic: each rubric
+criterion is scored separately with a confidence estimate, and uncertain
+cases are flagged for instructor review rather than silently decided.
+Second, evaluation of LLM-generated judgements requires validation
+against human judgement. The LLM-as-a-judge paradigm of Zheng et al. is
+usable only after its agreement with human ratings has been verified
+\cite{ref24}, and grading agreement in this study will be measured with
+mean absolute error and quadratic weighted kappa, with double-annotation
+quality reported through Cohen's kappa \cite{ref25}.
+
+Feedback generation is equally important pedagogically. Staged feedback,
+which first provides a hint that orients the student, then an explanation
+of the root cause, and finally a corrected solution, respects the
+learning process by letting students attempt the fix before the answer
+is revealed. Instructors receive the full diagnostic view including
+integrity flags; students receive the staged view. This design follows
+the responsible-use principles articulated in the AI-in-education
+literature \cite{ref1} and keeps the final grading authority with the
+instructor \cite{ref14}.
+
+\section{AI-Generated Text Detection and Its Evasion}
+Statistical detectors approach machine-generated text as a property of
+the generation process. DetectGPT detects machine-generated text in a
+zero-shot manner by exploiting the characteristic probability curvature
+around the model's own samples \cite{ref15}. Fast-DetectGPT refines this
+idea using conditional probability curvature with a surrogate scoring
+model, greatly reducing computational cost while improving robustness
+across domains and generators \cite{ref26}. Binoculars scores text
+through the ratio of perplexities measured by two closely related
+language models, and detects over 90 percent of ChatGPT-generated
+samples at a 0.01 percent false-positive rate in the zero-shot setting
+\cite{ref27}. Watermarking offers a complementary channel:
+Kirchenbauer et al. embed statistical signals during generation that
+later tests can detect, but it only helps when the generator cooperates
+in embedding the watermark \cite{ref28}.
+
+The reliability picture is sobering. Sadasivan et al. show that even the
+best detectors degrade sharply under paraphrasing attacks, and that a
+simple paraphrase model can break DetectGPT-style detectors, concluding
+that reliable detection of AI-generated text is far from a solved
+problem \cite{ref10}. Liang et al. document a bias with direct ethical
+weight for multilingual classrooms: GPT detectors misclassify the
+writing of non-native English speakers as machine-generated far more
+often than that of native speakers \cite{ref11}, a finding highly
+relevant in Pakistan, where most students write laboratory reports in
+English as a second language. Large shared benchmarks quantify the
+remaining challenges. SemEval-2024 Task 8 organized multigenerator,
+multidomain, and multilingual machine-text detection across three
+subtasks \cite{ref29}. M4GT-Bench evaluates black-box detectors over
+multilingual, multi-domain, and multi-generator corpora \cite{ref30}.
+RAID, with over six million generations spanning domains, generators,
+and adversarial attacks, finds that no detector remains robust across
+all attack types, with paraphrasing again the most damaging
+\cite{ref31}. Benchmarking work from 2026 reinforces this picture:
+Baidya et al. evaluate AI-generated text detectors across
+architectures, domains, and adversarial conditions and find that
+robustness under attack, rather than in-distribution accuracy, remains
+the binding constraint \cite{ref35}.
+
+Evasion has also been democratized. Prompt collections circulate on
+social media instructing students to destroy the AI writing patterns
+sentence by sentence, to break the predictable rhythm of generated
+paragraphs, and to rewrite content as if someone has lived it, which
+are precisely the paraphrase-style attacks described in the detection
+literature \cite{ref10}. The implication for AutoLab is that text-only
+detectors cannot serve as evidence: their scores are one input into a
+multimodal evidence stack, not the output verdict. Laboratory
+submissions offer signals that text detectors ignore, including
+screenshots that should match the student's own environment, file
+metadata, code structure, and consistency between claimed results and
+the attached artifacts. Combining these channels, with per-item
+confidence and mandatory human review, is the responsible approach, and
+it is the approach the integrity module of AutoLab takes.
+
+\section{Code Similarity and AI-Generated Code Detection}
+Copy detection in code has a long tooling history. The winnowing
+algorithm of Schleimer et al. underlies document and code fingerprinting
+services such as MOSS, selecting a robust fingerprint of hashes from a
+rolling hash stream so that renamed or reindented copies still match
+\cite{ref16}. Dolos extends this tradition into an open ecosystem for
+educational source-code plagiarism: it is language-agnostic, tokenizes
+submissions into normalized form, and reports similarity clusters that
+instructors can inspect in an interactive dashboard \cite{ref32}.
+Tree-sitter-based tokenization makes such tools robust to formatting
+changes, and abstract-syntax-tree comparison catches structural copying
+that plain text matching misses.
+
+AI-generated code adds a new dimension: the code may be original in the
+plagiarism sense yet machine-written. CodeMirage is a multi-lingual
+benchmark for detecting AI-generated and paraphrased source code from
+production-level LLMs, spanning ten programming languages, and its
+analyses reveal that current detectors struggle once code is
+paraphrased or lightly edited \cite{ref17}. AICD Bench scales the
+evaluation to two million samples across 77 generators and nine
+languages, including recent reasoning models, and likewise shows that
+detection accuracy drops sharply under real-world conditions such as
+mixed human-AI authorship \cite{ref33}. For laboratory courses, the
+practical implication mirrors the text case: single-modality detectors
+provide probabilistic signals that are useful but not proof, and
+copying detection must be fused with AI-generation likelihood and
+attribution against a reference corpus.
+
+AutoLab therefore combines three code signals. First, fingerprint- and
+abstract-syntax-tree-based similarity against previous submissions and
+public repositories, following the winnowing and Dolos tradition
+\cite{ref16,ref32}. Second, AI-generation likelihood estimated by
+statistical detectors adapted to code. Third, consistency checks between
+the code, its reported output, and the student's environment. Each match
+is attributed to its most likely source with a similarity score, the
+matched region, and a confidence level.
+
+\section{AI-Generated Image Detection and Multimodal Integrity}
+The visual channel completes the integrity picture. Xu et al. provide a
+systematic literature review of AI-generated content forensics covering
+detection across text, image, audio, and video modalities, and note that
+per-modality detectors advance quickly while attribution and
+cross-modal analysis remain open problems \cite{ref18}. In laboratory
+submissions, two image-related threats matter: wholly generated or
+doctored screenshots, for example fabricated simulation results, and
+copied figures lifted from peers or the web. Perceptual hashing is the
+standard lightweight tool for finding near-duplicate images across
+resolutions and compression, complemented by metadata inspection of
+timestamps, filenames, and software signatures, and by cross-checks of
+whether the content of a screenshot is consistent with the rest of the
+submission. Recent zero-shot evaluations of open-sourced detectors
+temper expectations further: Ren et al. benchmark sixteen pretrained
+AI-generated image detectors on 2.6 million samples and find that
+out-of-the-box performance varies widely across generators, domains,
+and perturbations \cite{ref36}, which again argues for fused,
+human-reviewed signals rather than any single detector.
+
+Attribution, which explains not only that content is suspicious but
+also where it most likely came from, is what turns a detector score into
+actionable, reviewable evidence. Within education, the AUSS framework
+shows the value of joining detection signals into a single educational
+architecture, although its agents are text-centric and its integrity
+analysis is not designed for laboratory artifacts \cite{ref19}. More
+broadly, the forensics survey of Xu et al. identifies provenance
+attribution as a research frontier across modalities \cite{ref18}. The
+integrity module of AutoLab fuses text, code, and image signals into one
+report in which every flag carries its evidence, similarity score,
+candidate source, and confidence, and every low-confidence case is
+routed to the instructor.
+
+\section{Research Gaps Identified}
+Based on the reviewed literature, six gaps emerge. First, no existing
+system jointly interprets multimodal engineering laboratory artifacts,
+retrieves course-specific evidence, and produces rubric-aligned,
+explainable assessments; vision-language models \cite{ref5,ref7},
+multimodal RAG \cite{ref12}, and rubric-based graders \cite{ref13,ref14} each cover one pillar of that pipeline. Second, VLM
+accuracy on dense, symbol-heavy engineering diagrams remains limited and
+unmeasured for laboratory artifacts \cite{ref3}. Third,
+retrieval-augmented generation has rarely been coupled with visual
+understanding and rubric-based grading for assessment in any domain
+\cite{ref8,ref12}. Fourth, text-only AI detectors are
+demonstrably evadable and biased \cite{ref10,ref11}, yet
+laboratory integrity analysis has not exploited the multimodal evidence
+that submissions naturally carry. Fifth, existing detection tools rarely
+attribute matches to likely sources in an explainable form \cite{ref18}.
+Sixth, there is no publicly documented benchmark of engineering
+laboratory submissions with diagnoses, rubrics, and provenance labels;
+benchmarks such as RAID and CodeMirage cover single modalities in other
+domains \cite{ref31,ref17}.
+
+Table~\ref{tab:comparison} summarizes how representative systems from
+each reviewed strand relate to the requirements of this study. Each
+strand is strong in its own dimension; none combines multimodal
+interpretation, course grounding, rubric grading, and integrity
+detection with attribution.
+
+\begin{table}[htbp]
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Comparison of representative systems with AutoLab.}
+\label{tab:comparison}
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm} >{\centering\arraybackslash}X
+>{\centering\arraybackslash}X >{\centering\arraybackslash}X
+>{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+\toprule
+\textbf{Approach} & \textbf{Multimodal\newline artifacts} &
+\textbf{Course-\newline grounded\newline knowledge} &
+\textbf{Rubric-\newline based\newline grading} &
+\textbf{Integrity\newline detection} &
+\textbf{Source\newline attribution} \\
+\midrule
+General-purpose LLM assistants \cite{ref1} & Text only & No & No & No & No \\
+Vision-language models \cite{ref5,ref7} & Yes & No & No & No & No \\
+Multimodal RAG systems \cite{ref12} & Yes & Partial & No & No & No \\
+Rubric-based LLM graders \cite{ref13,ref14} & Text only & No & Yes &
+No & No \\
+AI-text detectors \cite{ref15,ref27} & Text only & No & No & Yes & No \\
+Code plagiarism tools \cite{ref16,ref32} & Code only & No & No &
+Partial & Partial \\
+AIGC image forensics \cite{ref18} & Images only & No & No & Yes & Partial \\
+Agentic education frameworks \cite{ref19} & Text only & Partial & Partial &
+No & No \\
+AutoLab (this study) & Yes & Yes & Yes & Yes & Yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+AutoLab is designed to fill exactly this intersection. Figure~\ref{fig:architecture}
+shows the proposed architecture: a vision-language understanding module
+converts each submission into a structured representation; a hybrid
+retrieval module grounds reasoning in the course corpus; the reasoning
+module produces evidence-linked diagnoses; the assessment module maps
+them to rubric criteria with confidence; the feedback module stages the
+output for students and instructors; and the integrity module runs in
+parallel over the submission and a reference corpus, attributing
+suspicious content to likely sources. The remaining chapters of this
+thesis detail this design, its implementation, and its empirical
+evaluation.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth, max height=0.38\textheight]
+  {figures/figure_2_2.jpeg}
+  \caption[Proposed AutoLab system architecture]{The six-module
+  architecture of the proposed AutoLab system, showing the assessment
+  pipeline and the parallel academic-integrity stream converging into
+  instructor and student reports.}
+  \label{fig:architecture}
+\end{figure}
+
+% ------------------------------------------------------------
+% References
+% ------------------------------------------------------------
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{99}
+
+\bibitem{ref1} E. Kasneci et al., ``ChatGPT for good? On opportunities and
+challenges of large language models for education,'' \emph{Learning and
+Individual Differences}, vol. 103, Art. no. 102274, Apr. 2023, doi:
+\href{https://doi.org/10.1016/j.lindif.2023.102274}
+{10.1016/j.lindif.2023.102274}.
+
+\bibitem{ref2} Z. Ji, N. Lee, R. Frieske, T. Yu, D. Su, Y. Xu, E. Ishii,
+Y. J. Bang, A. Madotto, and P. Fung, ``Survey of hallucination in natural
+language generation,'' \emph{ACM Computing Surveys}, vol. 55, no. 12,
+Art. no. 248, Mar. 2023, doi:
+\href{https://doi.org/10.1145/3571730}{10.1145/3571730}.
+
+\bibitem{ref3} X. Yue et al., ``MMMU: A massive multi-discipline
+multimodal understanding and reasoning benchmark for expert AGI,'' in
+\emph{Proc. IEEE/CVF Conf. Comput. Vis. Pattern Recognit. (CVPR)},
+Seattle, WA, USA, Jun. 2024,
+\href{https://arxiv.org/abs/2311.16502}{arXiv:2311.16502}.
+
+\bibitem{ref4} A. Radford et al., ``Learning transferable visual models
+from natural language supervision,'' in \emph{Proc. 38th Int. Conf.
+Mach. Learn. (ICML)}, PMLR vol. 139, Jul. 2021, pp. 8748--8763,
+\href{https://arxiv.org/abs/2103.00020}{arXiv:2103.00020}.
+
+\bibitem{ref5} H. Liu, C. Li, Q. Wu, and Y. J. Lee, ``Visual instruction
+tuning,'' in \emph{Advances in Neural Information Processing Systems
+(NeurIPS)}, vol. 36, 2023, \href{https://arxiv.org/abs/2304.08485}
+{arXiv:2304.08485}.
+
+\bibitem{ref6} J. Bai et al., ``Qwen-VL: A versatile vision-language
+model for understanding, localization, text reading, and beyond,''
+\href{https://arxiv.org/abs/2308.12966}{arXiv:2308.12966}, 2023.
+
+\bibitem{ref7} S. Bai et al., ``Qwen3-VL technical report,''
+\href{https://arxiv.org/abs/2511.21631}{arXiv:2511.21631}, Nov. 2025.
+
+\bibitem{ref8} P. Lewis et al., ``Retrieval-augmented generation for
+knowledge-intensive NLP tasks,'' in \emph{Advances in Neural Information
+Processing Systems (NeurIPS)}, vol. 33, 2020, pp. 9459--9474,
+\href{https://arxiv.org/abs/2005.11401}{arXiv:2005.11401}.
+
+\bibitem{ref9} V. Karpukhin et al., ``Dense passage retrieval for
+open-domain question answering,'' in \emph{Proc. Conf. Empirical Methods
+in Natural Language Processing (EMNLP)}, Nov. 2020, pp. 6769--6781,
+\href{https://arxiv.org/abs/2004.04906}{arXiv:2004.04906}.
+
+\bibitem{ref10} V. S. Sadasivan, A. Kumar, S. Balasubramanian, W. Wang,
+and S. Feizi, ``Can AI-generated text be reliably detected?,''
+\href{https://arxiv.org/abs/2303.11156}{arXiv:2303.11156}, 2023.
+
+\bibitem{ref11} W. Liang, M. Yuksekgonul, Y. Mao, E. Wu, and J. Zou,
+``GPT detectors are biased against non-native English writers,''
+\emph{Patterns}, vol. 4, no. 7, Art. no. 100779, Jul. 2023, doi:
+\href{https://doi.org/10.1016/j.patter.2023.100779}
+{10.1016/j.patter.2023.100779}.
+
+\bibitem{ref12} L. Mei, S. Mo, Z. Yang, and C. Chen, ``A survey of
+multimodal retrieval-augmented generation,'' \href{https://arxiv.org/abs/2504.08748}{arXiv:2504.08748}, Apr. 2025.
+
+\bibitem{ref13} M. Safilian, A. Beheshti, and S. Elbourn, ``RATAS
+framework: A comprehensive genAI-based approach to rubric-based marking of
+real-world textual exams,'' \href{https://arxiv.org/abs/2505.23818}{arXiv:2505.23818}, 2025.
+
+\bibitem{ref14} Y. Chu, H. Li, and K. Yang, ``LLM-based automated grading
+with human-in-the-loop,'' \href{https://arxiv.org/abs/2504.05239}{arXiv:2504.05239}, 2025.
+
+\bibitem{ref15} E. Mitchell, Y. Lee, A. Khazatsky, C. D. Manning, and
+C. Finn, ``DetectGPT: Zero-shot machine-generated text detection using
+probability curvature,'' in \emph{Proc. 40th Int. Conf. Mach. Learn.
+(ICML)}, PMLR vol. 202, 2023,
+\href{https://arxiv.org/abs/2301.11305}{arXiv:2301.11305}.
+
+\bibitem{ref16} S. Schleimer, D. S. Wilkerson, and A. Aiken, ``Winnowing:
+Local algorithms for document fingerprinting,'' in \emph{Proc. ACM SIGMOD
+Int. Conf. Manage. Data}, San Diego, CA, USA, Jun. 2003, pp. 76--85, doi:
+\href{https://doi.org/10.1145/872757.872770}{10.1145/872757.872770}.
+
+\bibitem{ref17} H. Guo, S. Cheng, K. Zhang, G. Shen, and X. Zhang,
+``CodeMirage: A multi-lingual benchmark for detecting AI-generated and
+paraphrased source code from production-level LLMs,'' \href{https://arxiv.org/abs/2506.11059}{arXiv:2506.11059},
+2025.
+
+\bibitem{ref18} Q. Xu et al., ``Advancements in AI-generated content
+forensics: A systematic literature review,'' \emph{ACM Computing
+Surveys}, vol. 58, no. 3, pp. 1--36, Sep. 2025, doi:
+\href{https://doi.org/10.1145/3760526}{10.1145/3760526}.
+
+\bibitem{ref19} A. Mary K J, D. K. Bhaskar, Sinu T S, and Binu V P,
+``Agentic AI for education: A unified multi-agent framework for
+personalized learning and institutional intelligence,'' \href{https://arxiv.org/abs/2604.16566}{arXiv:2604.16566},
+2026.
+
+\bibitem{ref20} E. Dickey et al., ``AI-Lab: A framework for introducing
+generative artificial intelligence tools in computer programming
+courses,'' \emph{SN Computer Science}, 2024, doi:
+\href{https://doi.org/10.1007/s42979-024-03074-y}
+{10.1007/s42979-024-03074-y}.
+
+\bibitem{ref21} A. Yang et al., ``Qwen3 technical report,''
+\href{https://arxiv.org/abs/2505.09388}{arXiv:2505.09388}, May 2025.
+
+\bibitem{ref22} M. M. Abootorabi et al., ``Ask in any modality: A
+comprehensive survey on multimodal retrieval-augmented generation,''
+\href{https://arxiv.org/abs/2502.08826}{arXiv:2502.08826}, 2025.
+
+\bibitem{ref23} S. Es, J. James, L. Espinosa-Anke, and S. Schockaert,
+``RAGAs: Automated evaluation of retrieval augmented generation,'' in
+\emph{Proc. 18th Conf. European Chapter Assoc. Comput. Linguistics
+(EACL): System Demonstrations}, 2024,
+\href{https://arxiv.org/abs/2309.15217}{arXiv:2309.15217}.
+
+\bibitem{ref24} L. Zheng et al., ``Judging LLM-as-a-judge with MT-Bench
+and Chatbot Arena,'' in \emph{Advances in Neural Information Processing
+Systems (NeurIPS)}, vol. 36, 2023,
+\href{https://arxiv.org/abs/2306.05685}{arXiv:2306.05685}.
+
+\bibitem{ref25} J. Cohen, ``A coefficient of agreement for nominal
+scales,'' \emph{Educational and Psychological Measurement}, vol. 20,
+no. 1, pp. 37--46, 1960, doi:
+\href{https://doi.org/10.1177/001316446002000104}
+{10.1177/001316446002000104}.
+
+\bibitem{ref26} G. Bao et al., ``Fast-DetectGPT: Efficient zero-shot
+detection of machine-generated text via conditional probability
+curvature,'' in \emph{Proc. Int. Conf. Learn. Representations (ICLR)},
+2024, \href{https://arxiv.org/abs/2310.05130}{arXiv:2310.05130}.
+
+\bibitem{ref27} A. Hans et al., ``Spotting LLMs with binoculars: Zero-shot
+detection of machine-generated text,'' in \emph{Proc. 41st Int. Conf.
+Mach. Learn. (ICML)}, PMLR vol. 235, 2024,
+\href{https://arxiv.org/abs/2401.12070}{arXiv:2401.12070}.
+
+\bibitem{ref28} J. Kirchenbauer, J. Geiping, Y. Wen, J. Katz, I. Miers,
+and T. Goldstein, ``A watermark for large language models,'' in
+\emph{Proc. 40th Int. Conf. Mach. Learn. (ICML)}, PMLR vol. 202, 2023,
+\href{https://arxiv.org/abs/2301.10226}{arXiv:2301.10226}.
+
+\bibitem{ref29} Y. Wang et al., ``SemEval-2024 Task 8: Multidomain,
+multimodel and multilingual machine-generated text detection,'' in
+\emph{Proc. 18th Int. Workshop Semantic Evaluation (SemEval-2024)}, 2024,
+\href{https://arxiv.org/abs/2404.14183}{arXiv:2404.14183}.
+
+\bibitem{ref30} Y. Wang et al., ``M4GT-Bench: Evaluation benchmark for
+black-box machine-generated text detection,'' in \emph{Proc. 62nd Annu.
+Meeting Assoc. Comput. Linguistics (ACL)}, 2024,
+\href{https://arxiv.org/abs/2402.11175}{arXiv:2402.11175}.
+
+\bibitem{ref31} L. Dugan et al., ``RAID: A shared benchmark for robust
+evaluation of machine-generated text detectors,'' in \emph{Proc. 62nd
+Annu. Meeting Assoc. Comput. Linguistics (ACL): Long Papers}, 2024,
+\href{https://arxiv.org/abs/2405.07940}{arXiv:2405.07940}.
+
+\bibitem{ref32} R. Maertens, M. Van Neyghem, M. Geldhof, C. Van Petegem,
+N. Strijbol, P. Dawyndt, and B. Mesuere, ``Discovering and exploring
+cases of educational source code plagiarism with Dolos,''
+\href{https://arxiv.org/abs/2402.10853}{arXiv:2402.10853}, 2024.
+
+\bibitem{ref33} D. Orel, D. Azizov, I. Paul, Y. Wang, I. Gurevych, and
+P. Nakov, ``AICD Bench: A challenging benchmark for AI-generated code
+detection,'' in \emph{Proc. 19th Conf. European Chapter Assoc. Comput.
+Linguistics (EACL): Long Papers}, Rabat, Morocco, Mar. 2026,
+pp. 6913--6938, doi:
+\href{https://doi.org/10.18653/v1/2026.eacl-long.325}
+{10.18653/v1/2026.eacl-long.325}.
+
+\bibitem{ref34} T. P. Ferraz, R. Deffayet, V. Nikoulina, H. D\'ejean,
+and S. Clinchant, ``Retrieval-augmented LLM agents: Learning to learn
+from experience,'' \href{https://arxiv.org/abs/2603.18272}
+{arXiv:2603.18272}, Mar. 2026.
+
+\bibitem{ref35} M. S. Baidya, S. S. Baidya, and C. Chawla, ``Detecting
+the machine: A comprehensive benchmark of AI-generated text detectors
+across architectures, domains, and adversarial conditions,''
+\href{https://arxiv.org/abs/2603.17522}{arXiv:2603.17522}, Mar. 2026.
+
+\bibitem{ref36} S. Ren et al., ``How well are open sourced AI-generated
+image detection models out-of-the-box: A comprehensive benchmark
+study,'' \href{https://arxiv.org/abs/2602.07814}{arXiv:2602.07814},
+Feb. 2026.
+
+\end{thebibliography}
+
+\end{document}

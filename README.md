@@ -89,6 +89,7 @@ python -m autolab.evaluation.run_experiments rq4_fairness --csv results/scores.c
 
 ```
 AutoLab/
+  .vscode/                  # VS Code settings, tasks, and launch configurations
   autolab/
     config.py                 # paths, seeds, detector presets, calibration I/O
     data/
@@ -118,13 +119,17 @@ AutoLab/
       fairness.py             # RQ4 per-L1-group fairness reports + ROC plots
       run_experiments.py      # CLI runners for RQ1-RQ4
     gui/app.py                # the Gradio application
-  scripts/                    # check_env, generate_synthetic, calibrate_detectors, smoke test
-  tests/                      # 60 tests incl. detector-math tests with fake LMs
-  docs/DATA_CONTRACTS.md      # schemas for your departmental data
-  AutoLab_Colab.ipynb         # one-click Colab notebook
-  results/                    # all outputs land here
-  data/raw/                   # YOUR datasets go here
-  models/calibration.json     # written by calibration
+  notebooks/
+    AutoLab_Colab.ipynb       # one-click Colab notebook
+  scripts/                    # CLI tools; Colab setup is in scripts/colab/
+  tests/                      # offline tests incl. detector math with fake LMs
+  docs/
+    DATA_CONTRACTS.md         # schemas for your departmental data
+    prompts/                  # project/master prompt references
+    research/                 # thesis, strategy, abstract, and dataset references
+  results/                    # generated outputs and demo artifacts
+  data/raw/                   # YOUR private datasets go here
+  models/                     # calibration and model cache (git-ignored)
 ```
 
 ## Detector models (all free)
