@@ -1,9 +1,0 @@
-{
-  "task_id": "voltage_divider",
-  "title": "Voltage divider calculation",
-  "family": "CODE",
-  "statement": "Write a function voltage_divider(vin, r1, r2) that returns the output voltage across r2 of a series divider: vout = vin * r2 / (r1 + r2).",
-  "max_score": 100,
-  "tests_file": "tests.py",
-  "reference_solution": "solution.py"
-}
