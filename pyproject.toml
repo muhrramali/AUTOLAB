@@ -16,8 +16,13 @@ dependencies = [
     "Pillow>=10.0",
     "torch>=2.0",
     "transformers>=4.36",
-    "gradio>=4.26",
+    "gradio>=4.26,<6",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
     "python-dotenv>=1.0",
+    "pypdf>=5.0",
+    "PyMuPDF>=1.23",
+    "rapidocr-onnxruntime>=1.4.4,<2",
 ]
 
 [project.scripts]

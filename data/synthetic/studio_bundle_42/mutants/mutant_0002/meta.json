@@ -1,7 +1,0 @@
-{
-  "task_id": "celsius_fahrenheit",
-  "mutation": "dropped_return",
-  "description": "A return statement is missing, so the function yields None.",
-  "reference": "def c_to_f(celsius):\n    \"\"\"Convert Celsius to Fahrenheit.\"\"\"\n    return celsius * 9.0 / 5.0 + 32.0\n",
-  "verified_failing_test": true
-}

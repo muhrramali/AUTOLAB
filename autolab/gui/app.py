@@ -728,15 +728,34 @@ def build_app() -> gr.Blocks:
 
 
 def main() -> None:
-    app = build_app()
-    try:
-        app.queue()
-    except Exception:
-        pass
-    share = os.environ.get("AUTOLAB_SHARE", "0") == "1"
-    app.launch(
-        share=share,
-        server_name="127.0.0.1",
+    import uvicorn
+
+    from autolab.gui.web import create_web_app
+
+    teacher_password = os.environ.get("AUTOLAB_TEACHER_PASSWORD", "")
+    if not teacher_password.strip():
+        raise RuntimeError(
+            "Set AUTOLAB_TEACHER_PASSWORD in your ignored .env file before "
+            "starting AutoLab."
+        )
+    if os.environ.get("AUTOLAB_SHARE", "0") == "1":
+        raise RuntimeError(
+            "Public Gradio sharing is disabled for the student-submission "
+            "portals. Keep AUTOLAB_SHARE=0 to protect student files."
+        )
+    port = int(os.environ.get("AUTOLAB_PORT", "7860"))
+    if not 1 <= port <= 65535:
+        raise ValueError("AUTOLAB_PORT must be between 1 and 65535.")
+    cookie_secure_value = os.environ.get("AUTOLAB_COOKIE_SECURE", "0").strip()
+    if cookie_secure_value not in {"0", "1"}:
+        raise ValueError("AUTOLAB_COOKIE_SECURE must be 0 or 1.")
+    uvicorn.run(
+        create_web_app(
+            teacher_password,
+            secure_cookies=cookie_secure_value == "1",
+        ),
+        host="127.0.0.1",
+        port=port,
     )
 
 

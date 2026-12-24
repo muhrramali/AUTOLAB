@@ -13,12 +13,17 @@ Pillow>=10.0
 torch>=2.0
 transformers>=4.36
 python-dotenv>=1.0
+pypdf>=5.0
+PyMuPDF>=1.23
+rapidocr-onnxruntime>=1.4.4,<2
 
 # CPU-only PyTorch installation:
 # pip install torch --index-url https://download.pytorch.org/whl/cpu
 
 # GUI
-gradio>=4.26
+gradio>=4.26,<6
+fastapi>=0.115
+uvicorn>=0.30
 
 # optional: public-dataset download helpers (uncomment if you use them)
 # datasets>=2.16

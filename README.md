@@ -1,6 +1,6 @@
 # AutoLab
 
-**AI-assisted university lab assessment and academic integrity protection - zero-budget, open-source stack (Python / PyTorch / Hugging Face free tiers).**
+**AI-assisted university lab assessment and academic integrity protection - local-first open-source stack, with an optional paid OpenAI API provider.**
 
 AutoLab covers six artifact families and four research questions:
 
@@ -37,6 +37,8 @@ average, worst detector above 90%). AutoLab therefore:
 
 ```powershell
 cd D:\7TH SEM\FYP\AUTOLAB
+Copy-Item .env.example .env
+notepad .env # set AUTOLAB_TEACHER_PASSWORD to a private password
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -48,14 +50,88 @@ python -m pytest tests -q
 autolab-gui
 ```
 
-The GUI is served locally at `http://127.0.0.1:7860`.
+The local landing page is `http://127.0.0.1:7860`. Students sign in at
+`/login/student` after a teacher imports the roster and privately distributes
+one-time activation codes. Teachers sign in at `/login/teacher` with username
+`teacher` and the password set in `.env`; the same teacher session protects
+`/research/`. Keep `AUTOLAB_SHARE=0`; public sharing is disabled for private
+student work. The server stays bound to `127.0.0.1`. Campus use requires a
+trusted HTTPS reverse proxy and `AUTOLAB_COOKIE_SECURE=1`; do not expose the
+service over plain HTTP. If port 7860 is already in use, set
+`AUTOLAB_PORT=7861` in `.env`.
+
+For scanned DOC reports, the teacher can enable **Use local Ollama/Qwen** in
+the submission review tab. It uses RapidOCR for local page OCR and
+`qwen3:1.7b` for advisory rubric review. Ollama must be running locally with
+that model installed. Report content stays on this computer; Qwen suggestions
+are not grades and must be checked against the original files.
+
+### Automatic DOC report grading
+
+Teachers can enable automatic grading when creating a DOC assignment by
+entering structured criteria as JSON. Each criterion needs a unique `criterion`,
+`max_points`, and `description`; maximum points must total exactly 100. The
+application validates every model-returned criterion and computes the total
+itself. Free-text rubrics and uploaded manuals remain useful context but are
+not converted into guessed point weights.
+
+Automatic grading runs after submission in the background. Local Qwen is the
+default. Automatic release is a separate, opt-in assignment setting; it only
+releases when extraction and grading complete without a review flag and the
+required AI-risk detector completes. Otherwise the score and generated
+feedback stay private for the teacher to review. The student portal labels
+system-generated feedback and directs students to contact the instructor if
+they believe it is wrong.
+
+OpenAI is available only after the teacher explicitly opts in on that
+assignment. Add `OPENAI_API_KEY` and optionally `AUTOLAB_OPENAI_MODEL` to the
+ignored `.env`; no report is sent when local grading is selected. On an opted-in
+assignment, extracted report text, rubric/instructions, and matching teacher
+reference excerpts are sent to OpenAI. Confirm institutional approval and
+student data-handling requirements before enabling it. The application does
+not make live OpenAI calls during tests.
+
+AI-writing detection runs separately from grading. It does not alter points or
+automatically penalize a student. Without local calibration data, the portal
+shows uncalibrated raw detector signals—not a percentage of text written by
+AI. The system cannot determine an exact AI-written fraction from a report.
+Short reports and detector disagreement remain advisory.
+
+Portal behavior and limitations are documented in
+[`docs/PORTALS.md`](./docs/PORTALS.md). The 38-source import audit is in
+[`docs/DATA_SOURCE_AUDIT.md`](./docs/DATA_SOURCE_AUDIT.md).
+The submission pipeline runs deterministic checks and BM25 retrieval by
+default. When grading is enabled, local Qwen or explicitly selected OpenAI
+receives the weighted rubric and report; OpenAI also receives BM25-selected
+reference excerpts. Embedding-based hybrid RAG, locally calibrated integrity
+thresholds, and complete source ingestion remain future work. A real-file
+smoke test covered one scanned page; the full 54-page report and automatic
+grading on a representative course dataset have not been validated. Do not
+claim course-specific accuracy until evaluated.
 
 ## Quick start (Google Colab)
 
-1. Upload the `AutoLab` folder as `AutoLab.zip` to your Google Drive.
-2. Open `notebooks/AutoLab_Colab.ipynb` in Colab (Runtime: GPU recommended, works on free T4).
-3. Follow the notebook cells: install, verify, launch the GUI. Set
-   `AUTOLAB_SHARE=1` only if a public Gradio link is required.
+1. From the project root, create a safe source archive:
+
+   ```powershell
+   python scripts/create_colab_archive.py
+   ```
+
+   This creates `dist/AutoLab-Colab.zip` with the project source, documentation,
+   tests, notebook, and synthetic examples. It excludes `.env`, virtual
+   environments, models, generated results, and private data/submissions.
+2. Upload `dist/AutoLab-Colab.zip` to Google Drive → My Drive.
+3. Open `notebooks/AutoLab_Colab.ipynb` in Colab, choose **Runtime → Change
+   runtime type → T4 GPU**, and run the cells from the top.
+4. The notebook extracts and validates the complete project tree under
+   `/content`, installs requirements, and supports tests, synthetic-data
+   generation, research experiments, and an optional PDF/rubric review using
+   Colab-hosted Ollama/Qwen. The report review asks you to select the PDF and
+   rubric explicitly; it does not copy local reports automatically.
+
+Colab is a Google-hosted service. Upload student documents only when authorized.
+The GPU accelerates Qwen inference; RapidOCR currently uses CPU. Student/teacher
+portal serving remains local-only and is not exposed by the notebook.
 
 Minimal usage without the GUI:
 
@@ -87,10 +163,18 @@ python -m autolab.evaluation.run_experiments rq4_fairness --csv results/scores.c
 
 ## Project structure
 
+There are two different folder levels here; they are not duplicate projects:
+
+- `AUTOLAB/` is the repository root. Open this folder in VS Code and run the
+  commands in this README from here.
+- `autolab/` is the Python package inside the repository. It contains the
+  application modules imported by the GUI, tests, and command-line tools.
+  Keep it in place; deleting it breaks the application.
+
 ```
-AutoLab/
+AUTOLAB/                     # repository root
   .vscode/                  # VS Code settings, tasks, and launch configurations
-  autolab/
+  autolab/                  # Python source package (imported as `autolab`)
     config.py                 # paths, seeds, detector presets, calibration I/O
     data/
       schemas.py              # data contracts for YOUR datasets
