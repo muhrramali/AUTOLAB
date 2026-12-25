@@ -5,6 +5,7 @@ the mock or provider reading and records that OCR did not run.
 """
 
 import base64
+import mimetypes
 from io import BytesIO
 from pathlib import Path
 
@@ -150,6 +151,7 @@ def extract_artifact(
     }
     if getattr(chosen, "name", "") in {"local", "api"} and path.suffix.lower() in IMAGE_SUFFIXES:
         payload["image_base64"] = base64.b64encode(path.read_bytes()).decode("ascii")
+        payload["image_mime_type"] = mimetypes.guess_type(path.name)[0] or "image/jpeg"
     raw = chosen.complete_json("extract_artifact", payload)
     try:
         parsed = ArtifactRepresentation.model_validate(raw)
