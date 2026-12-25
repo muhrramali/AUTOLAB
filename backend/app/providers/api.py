@@ -77,6 +77,7 @@ class ApiProvider:
 
         data = dict(payload)
         image_b64 = data.pop("image_base64", None)
+        image_mime_type = data.pop("image_mime_type", "image/jpeg")
         user_content: list[dict[str, Any]] = [
             {
                 "type": "input_text",
@@ -89,7 +90,7 @@ class ApiProvider:
             user_content.append(
                 {
                     "type": "input_image",
-                    "image_url": "data:image/jpeg;base64," + image_b64,
+                    "image_url": f"data:{image_mime_type};base64," + image_b64,
                     "detail": "high",
                 }
             )
