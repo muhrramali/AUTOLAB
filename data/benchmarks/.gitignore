@@ -1,0 +1,15 @@
+raw/**
+!raw/**/
+!raw/**/.gitkeep
+interim/**
+!interim/
+!interim/**/.gitkeep
+processed/**
+!processed/
+!processed/**/.gitkeep
+synthetic/**
+!synthetic/
+!synthetic/**/.gitkeep
+results/**
+!results/
+!results/**/.gitkeep

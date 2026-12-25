@@ -4,19 +4,31 @@
         {
             "label": "install-deps",
             "type": "shell",
-            "command": "python -m pip install -r requirements.txt && python -m pip install -e .",
+            "command": "python -m pip install -r backend/requirements.txt && python -m pip install -e . && npm --prefix frontend install",
             "problemMatcher": []
         },
         {
             "label": "run-tests",
             "type": "shell",
-            "command": "python -m pytest tests -q",
+            "command": "python -m pytest backend/tests -q",
             "problemMatcher": []
         },
         {
-            "label": "launch-gui",
+            "label": "launch-api",
             "type": "shell",
-            "command": "python -m autolab.gui.app",
+            "command": "python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000",
+            "options": {
+                "cwd": "${workspaceFolder}/backend"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "launch-frontend",
+            "type": "shell",
+            "command": "npm run dev",
+            "options": {
+                "cwd": "${workspaceFolder}/frontend"
+            },
             "problemMatcher": []
         }
     ]

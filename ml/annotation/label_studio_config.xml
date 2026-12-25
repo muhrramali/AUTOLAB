@@ -1,0 +1,8 @@
+<View>
+  <Text name="submission" value="$text"/>
+  <Choices name="fault" toName="submission" choice="multiple">
+    <Choice value="observed_fault"/>
+    <Choice value="needs_review"/>
+  </Choices>
+  <TextArea name="note" toName="submission" placeholder="Instructor note"/>
+</View>

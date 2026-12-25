@@ -1,6 +1,10 @@
 .venv/
 __pycache__/
 *.pyc
+backend/autolab.db
+backend/storage/
+frontend/node_modules/
+frontend/dist/
 .ipynb_checkpoints/
 .env
 .pytest_cache/

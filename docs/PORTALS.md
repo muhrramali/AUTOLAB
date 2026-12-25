@@ -1,113 +1,74 @@
-# Student and teacher portals
+# AutoLab web application
 
-The local server is available at `http://127.0.0.1:7860` by default. It serves
-an AutoLab landing page and separate sign-in flows:
+AutoLab has a React/Vite frontend and a FastAPI backend:
 
-- `/login/student` — student sign-in.
-- `/activate` — set a password using a one-time code issued from an imported
-  roster.
-- `/login/teacher` — teacher sign-in.
-- `/student/` — published assignments, private student submissions, and
-  released-feedback lookup.
-- `/teacher/` — roster import, assignment management, submission review, and
-  feedback release.
-- `/research/` — the existing research tools (teacher role only).
+- Frontend: `http://localhost:5173`
+- API and interactive API docs: `http://127.0.0.1:8000` and `/docs`
 
-Student roster CSV files must contain `student_id,name,email` columns.
-Importing a roster creates inactive accounts and displays one-time activation
-codes once; codes expire after seven days. Students create passwords of at
-least 12 characters. Passwords are stored as PBKDF2-HMAC-SHA256 hashes.
-Sessions use random opaque tokens, store only their hashes, and expire after
-12 hours. The teacher username is `teacher`; set
-`AUTOLAB_TEACHER_PASSWORD` in the ignored `.env` before launching.
+Start the API from `backend/` with `python -m uvicorn app.main:app --reload`.
+Start the frontend from `frontend/` with `npm run dev`. See the root
+[`README.md`](../README.md) for setup and Docker instructions.
 
-The app remains bound to `127.0.0.1`. Campus access is not enabled until the
-university provides HTTPS hosting. If HTTPS terminates at a trusted reverse
-proxy, set `AUTOLAB_COOKIE_SECURE=1` and keep Uvicorn bound to loopback behind
-that proxy. Do not expose this service over plain campus HTTP. Public Gradio
-sharing remains disabled.
+## Workflow
 
-## Submission flow
+1. A student signs in and uploads one or more lab artifacts for an available
+   lab. The API stores the upload and creates a submission record.
+2. The pipeline reads supported text and images, builds a structured artifact
+   representation, retrieves course-note chunks, and prepares diagnoses,
+   rubric score proposals, staged feedback, and integrity-review flags.
+3. The student report displays supported findings and staged feedback. Rubric
+   marks remain hidden until an instructor approves and releases the grade;
+   hints can remain available before that approval.
+4. Instructors can inspect the full report, adjust proposed marks, review and
+   edit AI-assisted feedback drafts, and approve the grade with a selected
+   feedback release level. Reanalysis returns the grade to instructor review.
+5. Instructors can add Markdown, text, PDF, or DOCX course materials from the
+   Course Knowledge page. Files up to 200 MB are accepted by default; the
+   limit is configurable with `AUTOLAB_MAX_KNOWLEDGE_UPLOAD_MB`.
+6. Instructors can re-analyze the full submission or one artifact at a time.
+   Existing instructor-entered rubric marks are retained when analysis runs
+   again.
 
-The portals follow the thesis diagram's high-level sequence:
+Student uploads accept PDF and DOCX lab reports alongside supported image and
+text artifacts. Embedded PDF text and DOCX paragraphs/tables are extracted for
+review (up to 50,000 characters per report); image-only or scanned PDFs are
+marked for manual review rather than treated as successfully read.
 
-1. A signed-in student submits one or more files against a published
-   assignment. The account ID is taken from the authenticated session, not a
-   student-editable form field.
-2. AutoLab records the assignment family, file names, sizes, and SHA-256
-   checksums, and stores the artifacts privately.
-3. For a DOC assignment, a teacher may configure automatic grading using
-   structured JSON criteria. Each criterion has a unique name, description,
-   and maximum points; the maximums must total exactly 100. The application
-   validates the response and sums criterion points itself. A free-text rubric
-   alone is not used to invent numeric weights.
-4. When automatic grading is enabled, a submitted report is processed in the
-   background. Local Qwen is the default provider. Teachers may separately
-   enable automatic release; release is held if extraction is incomplete,
-   model evidence cannot be verified, grading requests review, or mandatory
-   AI-risk analysis fails. Otherwise, the generated score and feedback remain
-   private for teacher review.
-5. OpenAI is optional and requires an explicit per-assignment teacher opt-in.
-   When selected, extracted report text, rubric/instructions, and matching
-   BM25 teacher-reference excerpts are sent to OpenAI. Configure
-   `OPENAI_API_KEY` (and optionally `AUTOLAB_OPENAI_MODEL`) in the ignored
-   `.env`. Without a key, no report is sent and the submission requires manual
-   review. Confirm institutional approval and student data-handling
-   requirements before opting in.
-6. AI-writing detection is run separately from grading. It never changes a
-   grade or triggers a penalty. Without local threshold calibration, the
-   teacher sees raw, uncalibrated detector signals; the system does not report
-   a percentage of a report written by AI because these detectors cannot
-   establish an exact fraction.
-7. The teacher can verify model output against the original work, adjust the
-   score and student-facing feedback, and release it manually. Students can
-   retrieve released feedback only with their receipt ID and one-time receipt
-   token. Automatically generated feedback is labeled and includes a contact-
-   your-instructor route for corrections.
+Integrity output is advisory. It is not a verdict, does not change a grade,
+and does not trigger a penalty. Submitted programs are read as text and are
+never executed.
 
-Instructor reference files and integrity-review notes are not exposed in the
-student portal. Scores and feedback are not visible before release.
+## Local modes and limitations
 
-## Data handling and current limitations
+- The default provider is `mock`; its output is labeled `DEMO DATA` and must
+  not be treated as model evaluation or actual grading.
+- External-provider mode remains disabled unless explicitly enabled and
+  configured. Obtain institutional approval before sending student material
+  outside the local machine.
+- OCR is optional and disabled by default. When enabled, the optional OCR
+  packages and model weights must be available locally.
+- Retrieval combines BM25 with a local hashing-vector similarity fallback.
+  It does not download embeddings and is not a calibrated dense retrieval
+  system.
+- Local Moondream vision extraction and Qwen rubric scoring are available through Ollama
+  when `AUTOLAB_PROVIDER=local` and the vision/grading model settings are
+  configured. The recommended models are `moondream:1.8b` for vision and
+  `qwen3:1.7b` for grading; AutoLab does not download weights.
+  A missing service/model or malformed grading response is reported for
+  instructor review rather than silently replaced with mock scores.
+- Every score is a provisional proposal that requires instructor review; model
+  output is not validated grading.
+- In local mode, the grading model can draft evidence-grounded hint,
+  explanation, and next-step feedback. If draft generation fails, the report
+  shows the pipeline warning and retains deterministic feedback for review.
+  Instructors remain responsible for the released grade and feedback.
+- Integrity screening uses lightweight repetition, peer-overlap, and optional
+  image-hash checks. Its scores are experimental and not calibrated.
+- Course-specific accuracy claims require representative gold data and
+  evaluation; mock results do not support such claims.
 
-- Portal records and uploads are stored under `data/raw/portal/`, which is
-  Git-ignored. Student IDs and roster names/emails are stored locally for
-  instructor review.
-- Uploads are limited to 10 files per submission, 25 MB per file, and 100 MB
-  total. ZIP files are not accepted or extracted.
-- OCR runs locally in RapidOCR. Local grading sends extracted report text and
-  rubric material only to the local `127.0.0.1:11434` service. OpenAI is never
-  called unless the assignment explicitly selects it. OCR and model scores may
-  be inaccurate, especially for handwriting, equations, or low-quality scans.
-- Automated grade totals are deterministic sums of teacher-weighted points,
-  but criterion evaluations are model-generated and require validation
-  against actual course work before deployment. AI-writing detector output is
-  a separate, advisory risk signal, not proof or a literal AI-use percentage.
-  Detectors require local student-data calibration before any calibrated
-  verdict is shown.
-- CPU-only OCR and Qwen review can be slow on long scanned reports. The
-  current real-file end-to-end smoke test covered one scanned page and the
-  attached rubric; a complete 54-page scan has not been validated. In Colab,
-  its GPU can accelerate Ollama/Qwen, but RapidOCR remains CPU-based.
-- Submitted code is stored but **not executed**. The existing code grader is
-  not an OS security sandbox.
-- The default first-pass pipeline extracts supported text, runs deterministic
-  DOC/CODE/EMB/NET/DATA checks where applicable, and retrieves matching
-  teacher-reference chunks with BM25. In local Qwen mode, retrieved excerpts
-  are passed separately from the assignment rubric as technical context; the
-  review prompt keeps the rubric as the only source of scoring criteria and
-  distinguishes report evidence from teacher references. Source and chunk
-  labels are also retained in the teacher-facing retrieval citations. Retrieval
-  is keyword-based BM25, not hybrid or embedding search. The optional local
-  OCR/Qwen review mode remains advisory; configured automatic grading is a
-  separate weighted-rubric workflow.
-- Embedding-based hybrid retrieval and source-dataset ingestion are not yet
-  integrated. Detector execution is integrated, but this project has no
-  course-calibrated detector thresholds or labeled calibration dataset yet.
-  Image-only artifacts may require manual review. The report's
-  38-source list is not an import count; see
-  [`DATA_SOURCE_AUDIT.md`](./DATA_SOURCE_AUDIT.md).
-- Integrity results are always advisory and never trigger automatic penalties.
-  Auto-released grades are supported only for explicitly configured weighted
-  DOC rubrics; no course-specific accuracy claim is supported until manuals,
-  rubrics, representative data, and evaluation have been supplied and tested.
+The API's public registration endpoint creates student accounts only.
+Instructor accounts are seeded locally. Demo accounts are
+`student@autolab.local` / `StudentPass123` and
+`instructor@autolab.local` / `InstructorPass1` unless local configuration
+overrides their passwords.

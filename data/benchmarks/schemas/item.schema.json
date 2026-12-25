@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autolab.local/schemas/benchmark-item.schema.json",
+  "title": "AutoLab benchmark item",
+  "type": "object",
+  "required": ["sample_id", "split", "modality", "source", "license_status"],
+  "properties": {
+    "sample_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pseudonymous stable ID; never use a student name or email."
+    },
+    "split": {
+      "enum": ["train", "calibration", "test"]
+    },
+    "modality": {
+      "enum": ["text", "code", "image", "plagiarism_pair", "lab_artifact"]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license_status": {
+      "enum": ["verified", "restricted", "consented", "synthetic", "unknown"]
+    },
+    "artifact_path": {
+      "type": ["string", "null"],
+      "description": "Relative path inside local benchmark storage; never an absolute path."
+    },
+    "ai_label": {
+      "type": ["integer", "null"],
+      "enum": [0, 1, null],
+      "description": "0 human, 1 AI-generated; null when not labeled or not applicable."
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "enum": ["human", "ai_assisted", "ai_generated", "unknown", "not_applicable"]
+        },
+        "generator": {
+          "type": ["string", "null"]
+        },
+        "model_version": {
+          "type": ["string", "null"]
+        },
+        "prompt_id": {
+          "type": ["string", "null"]
+        },
+        "transformation": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "l1_group": {
+      "type": ["string", "null"],
+      "description": "Approved, coarse language-group code; do not store identifying data."
+    },
+    "pair_id": {
+      "type": ["string", "null"],
+      "description": "Shared ID for a labeled original/clone or matched comparison pair."
+    },
+    "consent_status": {
+      "enum": ["not_applicable", "approved", "withdrawn", "pending"]
+    },
+    "fault_label": {
+      "type": ["string", "null"]
+    },
+    "metadata": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

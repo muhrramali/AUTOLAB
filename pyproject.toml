@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autolab"
+version = "0.1.0"
+description = "Locally-first lab-submission assessment platform"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.168.4",
+    "uvicorn==0.58.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "sqlalchemy==2.1.10",
+    "PyJWT==2.15.1",
+    "python-multipart==0.0.37",
+    "httpx==0.29.0",
+    "pillow==13.0.0",
+    "pypdf==6.6.2",
+    "python-docx==1.2.0",
+]
+
+[project.optional-dependencies]
+ml = [
+    "easyocr==1.7.2",
+    "opencv-python-headless==4.11.0.86",
+    "sentence-transformers==5.1.2",
+    "faiss-cpu==1.12.0",
+    "rank-bm25==0.2.2",
+]
+dev = [
+    "pytest==9.2.0",
+    "ruff>=0.11",
+]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["backend/tests"]

@@ -2,10 +2,19 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "AutoLab GUI",
+            "name": "AutoLab API",
             "type": "debugpy",
             "request": "launch",
-            "module": "autolab.gui.app",
+            "module": "uvicorn",
+            "args": [
+                "app.main:app",
+                "--reload",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "8000"
+            ],
+            "cwd": "${workspaceFolder}/backend",
             "justMyCode": false
         },
         {
@@ -14,7 +23,7 @@
             "request": "launch",
             "module": "pytest",
             "args": [
-                "tests",
+                "backend/tests",
                 "-q"
             ],
             "justMyCode": false

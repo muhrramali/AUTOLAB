@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "name": "HC3",
+      "url": "https://huggingface.co/datasets/Hello-SimpleAI/HC3",
+      "modalities": ["text"],
+      "use": "Human-versus-ChatGPT baseline; select a domain-matched subset.",
+      "license_note": "Review the dataset card and CC BY-SA 4.0 conditions before use.",
+      "acquisition": "Stream a small subset; retain source and row IDs."
+    },
+    {
+      "name": "RAID",
+      "url": "https://github.com/liamdugan/raid",
+      "modalities": ["text"],
+      "use": "Cross-generator, genre, and adversarial robustness evaluation.",
+      "license_note": "Repository code is MIT-licensed; verify the dataset terms separately.",
+      "acquisition": "Stream or sample a small split. The full corpus is multi-gigabyte."
+    },
+    {
+      "name": "ArguGPT",
+      "url": "https://huggingface.co/datasets/SJTU-CL/ArguGPT",
+      "modalities": ["text"],
+      "use": "Essay-domain and language-group robustness analysis.",
+      "license_note": "Verify the dataset card, access conditions, and permitted use.",
+      "acquisition": "Use only a documented, consent-compatible subset."
+    },
+    {
+      "name": "Fast-DetectGPT",
+      "url": "https://github.com/baoguangsheng/fast-detect-gpt",
+      "modalities": ["text"],
+      "use": "Optional research baseline; not an AutoLab deployment dependency.",
+      "license_note": "MIT repository. Check model weight licenses independently.",
+      "acquisition": "Reference implementation uses large scoring/sampling models; assess hardware first."
+    },
+    {
+      "name": "Dolos",
+      "url": "https://dolos.ugent.be/",
+      "modalities": ["code", "plagiarism_pair"],
+      "use": "Code-similarity baseline and clone-pair evaluation.",
+      "license_note": "Review the specific software and sample-data licenses before use.",
+      "acquisition": "Keep similarity results separate from AI-authorship predictions."
+    }
+  ]
+}

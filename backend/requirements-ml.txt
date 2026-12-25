@@ -1,0 +1,9 @@
+# Optional heavy packages. Install only when you leave mock mode.
+# The app still starts if these are missing.
+# easyocr and sentence-transformers download model weights on first use.
+# Do that only with permission, and never on real student work you have not anonymised.
+easyocr==1.7.2
+opencv-python-headless==4.11.0.86
+sentence-transformers==5.1.2
+faiss-cpu==1.12.0
+rank-bm25==0.2.2
