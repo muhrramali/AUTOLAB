@@ -94,6 +94,7 @@ def execute_pipeline(db: Session, submission_id: str, artifact_ids: set[str] | N
                 artifact_id=artifact.id,
                 domain=lab.domain,
                 family=lab.artifact_family,
+                provider=provider,
             )
             failed.extend(warnings)
             artifact.representation_json = representation.model_dump_json()
@@ -179,7 +180,7 @@ def execute_pipeline(db: Session, submission_id: str, artifact_ids: set[str] | N
             criteria = (
                 db.query(Criterion).filter(Criterion.rubric_id == rubric.id).order_by(Criterion.position).all()
             )
-        if provider_name == "local" and provider is not None:
+        if provider_name in {"local", "api"} and provider is not None:
             scores = grade_with_local_model(
                 provider,
                 criteria,
@@ -187,7 +188,7 @@ def execute_pipeline(db: Session, submission_id: str, artifact_ids: set[str] | N
                 submission_evidence + knowledge,
                 lab.expected_solution,
             )
-        elif provider_name in {"mock", "api"} and provider is not None:
+        elif provider_name == "mock" and provider is not None:
             scores = propose_scores(criteria, representations, submission_evidence + knowledge, demo)
         else:
             raise RuntimeError("Assessment provider is unavailable; no score proposal was generated.")
@@ -211,7 +212,7 @@ def execute_pipeline(db: Session, submission_id: str, artifact_ids: set[str] | N
         failed.append(f"assessment: {exc}")
 
     try:
-        if provider_name == "local" and provider is not None:
+        if provider_name in {"local", "api"} and provider is not None:
             feedback = draft_feedback_with_local_model(
                 provider,
                 diagnoses,
