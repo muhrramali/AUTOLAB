@@ -72,6 +72,36 @@ that limit. The vision model reads submitted images; the text-only Qwen model
 scores the structured report and rubric. Course PDFs must contain
 selectable text; OCR scanned manuals before adding them to the knowledge base.
 
+## OpenAI API provider (hosted)
+
+AutoLab can use either the local Ollama provider or the hosted OpenAI API provider.
+The provider is selected on the backend; the browser never receives the API key.
+To enable OpenAI, create a key in the OpenAI Platform and put it only in the
+root `.env` file (never commit that file):
+
+```dotenv
+AUTOLAB_PROVIDER=api
+AUTOLAB_ALLOW_EXTERNAL_API=true
+AUTOLAB_API_KEY=your-secret-api-key
+AUTOLAB_API_BASE=https://api.openai.com/v1
+AUTOLAB_API_MODEL=gpt-4.1-mini
+```
+
+Restart the backend after changing provider settings. To return to local Ollama,
+set `AUTOLAB_PROVIDER=local`; to use the clearly labelled demo provider, set
+`AUTOLAB_PROVIDER=mock`. The API provider uses the OpenAI Responses API for
+structured JSON extraction, image inputs, rubric proposals, and staged feedback.
+The existing instructor review gate remains in place: AI marks are provisional,
+and an instructor must approve grades before release.
+
+**Privacy and cost:** OpenAI API usage is billed separately from a ChatGPT
+subscription. Enabling external processing can transmit submitted student work
+and course materials to OpenAI. Obtain institutional approval and informed
+consent, remove identifying information, and check applicable data-retention
+requirements before enabling it. Keep `AUTOLAB_ALLOW_EXTERNAL_API=false`
+unless external processing is explicitly approved. Never put the API key in
+frontend environment variables or Git.
+
 ## Demo accounts
 
 The database is seeded automatically on first API startup:
