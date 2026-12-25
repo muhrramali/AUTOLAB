@@ -148,7 +148,7 @@ def extract_artifact(
         "text": text[:50_000],
         "ocr_text": ocr_text[:50_000],
     }
-    if getattr(chosen, "name", "") == "local" and path.suffix.lower() in IMAGE_SUFFIXES:
+    if getattr(chosen, "name", "") in {"local", "api"} and path.suffix.lower() in IMAGE_SUFFIXES:
         payload["image_base64"] = base64.b64encode(path.read_bytes()).decode("ascii")
     raw = chosen.complete_json("extract_artifact", payload)
     try:
